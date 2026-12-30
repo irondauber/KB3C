@@ -1,23 +1,24 @@
 {
-  "name": "kb3c-paper",
-  "productName": "KB3C",
-  "version": "1.0.0",
-  "description": "KB3C paper client",
+  "name": "kb3c-studio",
+  "productName": "KB3C Studio",
+  "version": "1.1.0",
+  "description": "KB3C Studio desktop client",
   "main": "main.js",
   "author": "KB3C",
   "scripts": {
     "start": "electron .",
+    "test": "node --test sync.test.js",
     "pack:win": "electron-builder --win dir --x64"
   },
   "devDependencies": {
-    "electron": "28.3.3",
-    "electron-builder": "24.13.3"
+    "electron": "40.10.0",
+    "electron-builder": "26.18.1"
   },
   "build": {
-    "appId": "ai.kb3c.paper",
-    "productName": "KB3C",
-    "executableName": "KB3C",
-    "electronVersion": "28.3.3",
+    "appId": "ai.kb3c.studio",
+    "electronDist": "node_modules/electron/dist",
+    "productName": "KB3C Studio",
+    "executableName": "KB3C Studio",
     "directories": {
       "output": "dist"
     },
@@ -26,11 +27,14 @@
       "preload.js",
       "index.html",
       "kb3c.js",
-      "update.js",
-      "version.json",
       "assets/**/*",
       "usage.js",
+      "poll-worker.js",
       "task.js"
+    ],
+    "extraFiles": [
+      { "from": "../../LICENSE", "to": "LICENSE" },
+      { "from": "../../NOTICE", "to": "NOTICE" }
     ],
     "extraResources": [
       {
@@ -47,7 +51,7 @@
           "arch": ["x64"]
         }
       ],
-      "signAndEditExecutable": false
+      "signExecutable": false
     }
   }
 }

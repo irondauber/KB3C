@@ -29,16 +29,23 @@ function keepNewest(out, item) {
 
 function newestUnder(dir, pred, depth, out) {
   if (!dir || depth > 6) return;
-  let names;
-  try { names = fs.readdirSync(dir); } catch (err) { return; }
-  names.forEach((name) => {
-    if (name === "node_modules" || name === ".git") return;
+  let entries;
+  try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+  for (const entry of entries) {
+    if (entry.isSymbolicLink()) continue;
+    const name = entry.name;
     const full = path.join(dir, name);
-    let st;
-    try { st = fs.statSync(full); } catch (err) { return; }
-    if (st.isDirectory()) newestUnder(full, pred, depth + 1, out);
-    else if (pred(name, st)) keepNewest(out, { full: full, mtime: st.mtimeMs });
-  });
+    if (entry.isDirectory()) {
+      if (!/^(?:node_modules|\.git|cache|code cache|gpucache|cache_storage|extensions|service worker)$/i.test(name)) {
+        newestUnder(full, pred, depth + 1, out);
+      }
+    } else if (entry.isFile() && pred(name)) {
+      try {
+        const st = fs.statSync(full);
+        if (pred(name, st)) keepNewest(out, { full, mtime: st.mtimeMs });
+      } catch { /* session rotated */ }
+    }
+  }
 }
 
 function anyRecent(dirs, pred, winMs) {
@@ -64,7 +71,7 @@ function cursorRoots() {
 
 function detectCursorBusy() {
   return anyRecent(cursorRoots(), (name, st) => {
-    return (name.endsWith(".jsonl") && st.size > 32) || name === "store.db" || name.endsWith(".vscdb-wal");
+    return (name.endsWith(".jsonl") && (!st || st.size > 32)) || name === "store.db" || name.endsWith(".vscdb-wal");
   }, BUSY_WINDOW_MS);
 }
 
@@ -82,38 +89,28 @@ function claudeRoots() {
 
 function detectClaudeBusy() {
   return anyRecent(claudeRoots(), (name, st) => {
-    if (st.size > 80 * 1024 * 1024) return false;
+    if (st && st.size > 80 * 1024 * 1024) return false;
     return name.endsWith(".json") || name.endsWith(".jsonl") || name.endsWith(".log") ||
       name.includes("plan-usage") || name.includes("session");
   }, BUSY_WINDOW_MS);
 }
 
-function codexRoots() {
+function recentCodexSessions() {
   const h = home();
   const appData = process.env.APPDATA || path.join(h, "AppData", "Roaming");
   const local = process.env.LOCALAPPDATA || path.join(h, "AppData", "Local");
-  return [
+  const roots = [
     process.env.CODEX_HOME || path.join(h, ".codex"),
     path.join(local, "OpenAI", "Codex"),
     path.join(appData, "Codex"),
     path.join(local, "Codex")
   ];
-}
-
-function isCodexSession(name, st) {
-  if (!/^rollout.*\.jsonl$/i.test(name)) return false;
-  if (st.size < 2 || st.size > 40 * 1024 * 1024) return false;
-  return true;
-}
-
-function newestFile(dirs, pred) {
   const found = [];
-  (dirs || []).forEach((dir) => {
-    if (!exists(dir)) return;
-    newestUnder(dir, pred, 0, found);
-  });
-  found.sort((a, b) => b.mtime - a.mtime);
-  return found[0] || null;
+  for (const root of roots) {
+    newestUnder(path.join(root, "sessions"), (name, st) =>
+      /^rollout.*\.jsonl$/i.test(name) && (!st || st.size >= 2), 0, found);
+  }
+  return found.sort((a, b) => b.mtime - a.mtime);
 }
 
 function eventAt(ev) {
@@ -181,23 +178,31 @@ function lastCodexTurn(full) {
   return { state: "", at: 0 };
 }
 
-const seenSize = new Map();
-const grownAt = new Map();
-
-function noteGrowth(full, size) {
-  const prev = seenSize.get(full);
-  seenSize.set(full, size);
-  if (prev != null && size > prev + 32) grownAt.set(full, Date.now());
-  return grownAt.get(full) || 0;
-}
+// Reuse the last parsed event until the session changes. Large transcripts are
+// tail-read, never discarded based on their total size.
+let scanAfter = 0;
+let recent = [];
+let last = null;
 
 function detectCodex() {
-  const file = newestFile(codexRoots(), isCodexSession);
-  if (!file) return "idle";
-  let size = 0;
-  try { size = fs.statSync(file.full).size; } catch (err) { return "idle"; }
-  const grew = noteGrowth(file.full, size);
-  const turn = lastCodexTurn(file.full);
+  if (Date.now() >= scanAfter) {
+    recent = recentCodexSessions();
+    scanAfter = Date.now() + 3200;
+  }
+  let newest = null;
+  for (const file of recent) {
+    try {
+      const st = fs.statSync(file.full);
+      if (!newest || st.mtimeMs > newest.mtime) newest = { full: file.full, size: st.size, mtime: st.mtimeMs };
+    } catch { /* moved or archived */ }
+  }
+  if (!newest) return "idle";
+  const same = last && last.full === newest.full;
+  if (!same || last.size !== newest.size || last.mtime !== newest.mtime) {
+    const grew = same && newest.size > last.size + 32;
+    last = { ...newest, turn: lastCodexTurn(newest.full), grew: grew ? Date.now() : (same ? last.grew : 0) };
+  }
+  const { turn, grew } = last;
   const now = Date.now();
   if (turn.state === "open") {
     const started = turn.at && now - turn.at < OPEN_TURN_MAX_MS;
@@ -240,12 +245,17 @@ function followWrite(name, busy) {
   return stepPhase(name, "idle");
 }
 
+let otherScan = 0;
+let otherStates = { Claude: IDLE, Cursor: IDLE };
 function pollTasks() {
-  return {
-    Claude: followWrite("Claude", detectClaudeBusy()),
-    Codex: followCodex(),
-    Cursor: followWrite("Cursor", detectCursorBusy())
-  };
+  if (Date.now() >= otherScan) {
+    otherStates = {
+      Claude: followWrite("Claude", detectClaudeBusy()),
+      Cursor: followWrite("Cursor", detectCursorBusy())
+    };
+    otherScan = Date.now() + 3200;
+  }
+  return { ...otherStates, Codex: followCodex() };
 }
 
-module.exports = { pollTasks, IDLE, BUSY, DONE };
+module.exports = { pollTasks, recentCodexSessions, IDLE, BUSY, DONE };

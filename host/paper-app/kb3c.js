@@ -38,67 +38,66 @@
   };
   var TEXT = {
     zh: {
-      usage: "刷新用量", used: "已刷新", link: "连接键盘", linked: "已连接", boot: "开机启动", lang: "语言", home: "主页",
+      usage: "刷新用量", used: "读取中", link: "连接键盘", unlink: "断开连接", searching: "连接中…", boot: "开机启动", lang: "语言", home: "主页",
       yes: "是", no: "否", ok: "确定",
-      tabSingle: "单键", tabCombo: "组合键", tabMacro: "宏编程", tabLight: "灯光", tabScreen: "其他",
-      powerTitle: "节能设置", screenTitle: "屏幕设置",
-      powerSleep: "分钟后休眠，", powerOff: "分钟后关机，0为不休眠不关机",
+      tabSingle: "单键", tabCombo: "组合键", tabMacro: "宏编程", tabLight: "灯光", tabScreen: "灯光与屏幕",
+      powerTitle: "节能设置", screenTitle: "屏幕预览",
+      powerSleep: "分钟后休眠", powerOff: "分钟后关机",
       sleepAria: "休眠分钟", offAria: "关机分钟",
       upload: "选择图片", sendImage: "上传",
-      hintScreen: "自定义层可上传128*95分辨率的PNG图片作为屏幕图",
-      uploadOnly: "只能在自定义层上传屏幕图片",
-      screenPlain: "这一层屏幕只显示蓝牙图标、层名称和电量。",
+      hintScreen: "选择 128 × 95 像素的 PNG 图片。通过 USB 连接后可上传到键盘。",
       modeRegular: "常规灯效", modeEvent: "事件灯效", modeOff: "关闭",
       evIdle: "无任务", evBusy: "任务中", evDone: "任务结束",
       fxSolid: "单色常亮", fxBreathe: "单色呼吸", fxMarquee: "单色跑马", fxRainbow: "幻彩",
       bright: "亮度", time: "时间", gap: "间隔", add: "增加", del: "删除", clear: "清空", media: "媒体", mouse: "鼠标",
       unset: "未设置", empty: "空", none: "无",
-      hintSingle: "点左侧 K1、K2、K3 或拨轮，再点下面的单键。",
-      hintCombo: "点左侧按键或拨轮，再点修饰键，然后点普通键或滚轮。",
+      hintSingle: "先选择设备上的按键或拨轮，再选择目标键。",
+      hintCombo: "选好按键或拨轮后，依次选择修饰键和目标键。",
       hintMacro: "点左侧 K1、K2、K3，再在宏框里增删按键。",
       hintMacroDial: "拨轮不能设宏。",
       hintPick: "先点左边的 K1、K2、K3 或拨轮。",
       hintNoMod: "单键不用修饰键，请切到组合键。",
-      macroFull: "一步宏最多 19 个键。",
-      lightFollow: "跟随本机 {name} 的任务。无任务、任务中、任务结束可以分开设置。默认是常亮绿、黄、蓝。",
+      macroFull: "每个宏最多 19 步。",
+      lightFollow: "为 {name} 的空闲、运行和完成状态分别设置灯效。",
       lightCustom: "事件灯效跟随 Claude、Codex、Cursor。这一层显示你正在看的这一组。",
-      finding: "正在查找 KB3C。", linkedMsg: "键盘已连接。", unplugged: "键盘已拔出。",
-      noLink: "没有连上键盘。请连上键盘。",
-      usageNeedApp: "用量要在 KB3C 客户端里刷新。", reading: "正在读取用量。", usageWritten: "余量已写到键盘。",
-      keysWritten: "键值已写到键盘。", keysFail: "键值没有写到键盘。确认已经插上 USB。",
-      keysRead: "已从键盘读入键值。", keysReadFail: "没有从键盘读到键值。",
-      lightFail: "灯效没有写到键盘。确认已经插上 USB。",
-      factoryNeed: "请先连接键盘，再恢复出厂设置。", factoryFail: "没写上，请确认已刷最新固件后再试。",
-      factoryDone: "已恢复出厂设置，键盘回到第一层。",
+      finding: "正在查找 KB3C。", linkedMsg: "键盘已连接。", unplugged: "键盘连接已断开。",
+      noLink: "未找到键盘。请检查连接方式，并退出占用设备的原版客户端。",
+      usageNeedApp: "用量要在 KB3C 客户端里刷新。", reading: "正在读取用量。",
+      keysWritten: "本层键位和宏已写入并核对。", keysFail: "写入未核实。草稿已保留，请检查 USB 后重试。",
+      keysRead: "已读取键盘的七层键位和宏。", keysReadFail: "未完整读取键盘，保留了本机配置。",
+      readingKeys: "正在读取键盘的七层配置…", writing: "写入并核对中…",
+      writeLayer: "写入本层", needUsb: "写入需 USB", draftHint: "草稿已存到本机。写入本层后才会更改键盘。",
+      applyHint: "通过 USB 发送本层修改的键位和宏，并核对读数。",
+      restored: "已撤销本层草稿。", saveFail: "本机保存失败，请检查磁盘空间。",
+      macroIncomplete: "宏里还有空步骤，请补全或删除后再写入。",
+      lightFail: "灯效发送失败，请检查连接。", lightSaved: "灯效已保存在本机，点击应用后发送。", lightSent: "已向键盘发送本层灯效。",
+      factoryNeed: "请先连接键盘，再恢复出厂设置。", factoryFail: "恢复指令发送失败，请检查连接。",
+      factoryDone: "已发送恢复出厂设置指令。",
       factoryAsk: "恢复出厂设置会清空键位、灯光、屏幕图和休眠时间，并回到第一层。",
       pngOnly: "只接受 PNG。", pngSize: "图片必须是 128×95 像素。",
       imageSaved: "屏幕图已保存在本机。", imageSent: "屏幕图已发到键盘。", imageFail: "屏幕图没有写到键盘。",
       imageLocal: "图片在本机。插上 USB 并连接键盘后再发。",
-      powerLocal: "已保存在本机，连接键盘后按这个时间休眠和关机。",
-      powerWritten: "休眠和关机时间已写入键盘。",
-      powerFail: "时间没写上，请确认已刷最新固件后再试。",
+      powerLocal: "已保存到本机。连接键盘后，请再次点击应用。",
+      powerWritten: "已向键盘发送休眠和关机时间。",
+      powerFail: "节能设置发送失败，请检查连接。",
       screenAuto: "这一层不能换屏幕图，请先转到自定义层。",
       stepN: "第{n}键 {name}", slotDial: "正在设置拨轮。",
       slotUp: "正在设置拨轮下转", slotDown: "正在设置拨轮上转",
-      slotK1: "正在设置Key1", slotK2: "正在设置Key2", slotK3: "正在设置Key3",
+      slotK1: "正在编辑按键 K1", slotK2: "正在编辑按键 K2", slotK3: "正在编辑按键 K3",
       tabOtherLight: "灯光", tabOtherScreen: "屏幕",
-      homeHint: "点击左侧图标切换层，点击按键旁边的选框进行设置。",
-      verCheck: "检查版本", verCurrent: "现有版本：", verNext: "可升级版本：", verNone: "无",
-      verUpgrade: "升级", verCancel: "取消", verChecking: "正在检查",
-      verNeedApp: "检查版本要在桌面客户端里进行。", verDownloading: "正在下载升级包，完成后会重新打开。",
-      verFail: "没有升级。"
+      deviceHint: "每个配置层可单独设置灯效。休眠和关机时间适用于整个设备。",
+      homeHint: "选择配置层，再点击设备旁的按键进行设置。",
+      verCheck: "关于 KB3C Studio", verCurrent: "KB3C Studio ", verCancel: "知道了"
     },
     en: {
-      usage: "Refresh", used: "Refreshed", link: "Connect", linked: "Connected", boot: "Startup", lang: "Language", home: "Home",
+      usage: "Refresh", used: "Reading", link: "Connect", unlink: "Disconnect", searching: "Connecting…", boot: "Startup", lang: "Language", home: "Home",
       yes: "Yes", no: "No", ok: "OK",
-      tabSingle: "Key", tabCombo: "Combo", tabMacro: "Macro", tabLight: "Light", tabScreen: "Other",
-      powerTitle: "Power saving", screenTitle: "Screen",
-      powerSleep: "min to sleep,", powerOff: "min to shut down. 0 means neither.",
+      tabSingle: "Key", tabCombo: "Combo", tabMacro: "Macro", tabLight: "Light", tabScreen: "Light & screen",
+      powerTitle: "Power saving", screenTitle: "Screen preview",
+      powerSleep: "min to sleep", powerOff: "min to shut down",
       sleepAria: "Sleep minutes", offAria: "Shutdown minutes",
       upload: "Choose image", sendImage: "Upload",
-      hintScreen: "Custom layers can upload a 128×95 PNG as the screen image.",
-      uploadOnly: "Screen images can only be uploaded on a custom layer.",
-      screenPlain: "This layer's screen only shows the Bluetooth icon, the layer name, and the battery.",
+      hintScreen: "Choose a 128 × 95 PNG. Connect via USB to upload it.",
       modeRegular: "Regular", modeEvent: "Event", modeOff: "Off",
       evIdle: "Idle", evBusy: "Busy", evDone: "Done",
       fxSolid: "Solid", fxBreathe: "Breathe", fxMarquee: "Marquee", fxRainbow: "Rainbow",
@@ -111,34 +110,37 @@
       hintPick: "Choose K1, K2, K3 or the dial first.",
       hintNoMod: "Single keys do not use modifiers.",
       macroFull: "A macro holds at most 19 keys.",
-      lightFollow: "Follows {name} on this computer. Idle, busy and done can differ. Defaults are solid green, yellow and blue.",
+      lightFollow: "Choose separate lighting for each {name} task state.",
       lightCustom: "Event lights follow Claude, Codex and Cursor. This layer shows the group you are viewing.",
-      finding: "Looking for KB3C.", linkedMsg: "Keyboard connected.", unplugged: "Keyboard unplugged.",
-      noLink: "Not connected.Please connect a keyboard.",
-      usageNeedApp: "Refresh usage from the KB3C app.", reading: "Reading usage.", usageWritten: "Usage written to the keyboard.",
-      keysWritten: "Keys written to the keyboard.", keysFail: "Keys were not written. Check the USB connection.",
-      keysRead: "Keys read from the keyboard.", keysReadFail: "Could not read keys from the keyboard.",
-      lightFail: "Lights were not written. Check the USB connection.",
+      finding: "Looking for KB3C.", linkedMsg: "Keyboard connected.", unplugged: "Keyboard disconnected.",
+      noLink: "Keyboard not found. Check the connection and quit the original client.",
+      usageNeedApp: "Refresh usage from the KB3C app.", reading: "Reading usage.",
+      keysWritten: "Profile written and verified.", keysFail: "Could not verify. Draft kept. Check USB and retry.",
+      keysRead: "Read all seven profiles and macros.", keysReadFail: "Incomplete read. Local settings kept.",
+      readingKeys: "Reading profiles…", writing: "Verifying…",
+      writeLayer: "Write profile", needUsb: "USB required", draftHint: "Local draft. Write this profile via USB to apply it.",
+      applyHint: "Send and verify the edited keys and macros for this profile via USB.",
+      restored: "Profile draft reverted.", saveFail: "Could not save locally. Check free disk space.",
+      macroIncomplete: "Complete or remove empty macro steps before writing.",
+      lightFail: "Lighting not sent. Check the connection.", lightSaved: "Lighting saved locally. Click Apply to send it.", lightSent: "Lighting sent to the keyboard.",
       factoryNeed: "Connect the keyboard before restoring factory settings.",
-      factoryFail: "Nothing was written. Flash the latest firmware and try again.",
-      factoryDone: "Factory settings restored. The keyboard is on the first layer.",
+      factoryFail: "Could not send reset. Check the connection.",
+      factoryDone: "Factory reset command sent.",
       factoryAsk: "Factory reset clears keys, lights, the screen image and sleep time, and returns to the first layer.",
       pngOnly: "PNG only.", pngSize: "The image must be 128×95.",
       imageSaved: "Screen image saved on this computer.", imageSent: "Screen image sent to the keyboard.",
       imageFail: "The screen image was not written.",       imageLocal: "Saved locally. Connect USB to send it.",
-      powerLocal: "Saved on this computer. The keyboard will use these times after it connects.",
-      powerWritten: "Sleep and shutdown times written to the keyboard.",
-      powerFail: "The times were not written. Flash the latest firmware and try again.",
+      powerLocal: "Saved locally. Click Apply again after connecting.",
+      powerWritten: "Sleep and shutdown times sent.",
+      powerFail: "Timers not sent. Check the connection.",
       screenAuto: "This layer cannot take a screen image. Switch to a custom layer.",
       stepN: "Step {n} {name}", slotDial: "Editing the dial.",
       slotUp: "Setting dial up", slotDown: "Setting dial down",
       slotK1: "Setting Key1", slotK2: "Setting Key2", slotK3: "Setting Key3",
       tabOtherLight: "Light", tabOtherScreen: "Screen",
-      homeHint: "Click a layer on the left. Click a key callout to set it.",
-      verCheck: "Check version", verCurrent: "Current version: ", verNext: "Available version: ", verNone: "None",
-      verUpgrade: "Upgrade", verCancel: "Cancel", verChecking: "Checking",
-      verNeedApp: "Check the version in the desktop client.", verDownloading: "Downloading the update. The client will reopen.",
-      verFail: "The update did not finish."
+      deviceHint: "Lighting follows the profile. Sleep and shutdown timers apply to the device.",
+      homeHint: "Select a profile, then a key beside the device.",
+      verCheck: "About KB3C Studio", verCurrent: "KB3C Studio ", verCancel: "OK"
     }
   };
 
@@ -152,14 +154,17 @@
   var bleDev = null;
   var bleChar = null;
   var hidChain = Promise.resolve();
-  var readings = {};
-  var keymap = {};
+  var readings = {}, usageErrors = {}, usageBusy = false;
+  var keymap = {}, baseKeys = {};
+  var keyReadBusy = false, keyWriteBusy = false, imageBusy = false;
+  var connecting = false, resetBusy = false;
   var lights = {};
   var screens = {};
   var taskPhase = { Claude: 0, Codex: 0, Cursor: 0 };
   var sentLightSig = {};
-  var lightSentAt = {};
-  var lightTimer = 0;
+
+  var applyingLight = "", powerBusy = false;
+  var eventLights = {};
   var statusKey = "";
   var started = false;
   var autostart = localStorage.getItem("aikbd-autostart") === "1";
@@ -171,6 +176,7 @@
   }
   function codeName(code) {
     var table = CODE_I18N[lang] || CODE_I18N.zh;
+    if (code >= 0x4f && code <= 0x52) return ["→", "←", "↓", "↑"][code - 0x4f];
     if (table[code]) return table[code];
     return CODE_NAME[code] || "";
   }
@@ -211,28 +217,12 @@
       up: { mod: 0, code: 0xF1 }
     };
   }
-  /* 旧出厂是 K2=2、K3=3，且 K1 仍为空。没改过修饰和宏的层换成回车、退格。 */
-  function plainFactory(k, code) {
-    var steps = k && Array.isArray(k.steps) ? k.steps.filter(function (s) { return s && s.code; }) : [];
-    return !!(k && !(k.mod & 255) && (k.code & 255) === code && steps.length < 2);
-  }
-  function liftOldFactory(row) {
-    if (!row || !plainFactory(row.K1, 0) || !plainFactory(row.K2, 0x1F) || !plainFactory(row.K3, 0x20)) return false;
-    row.K2 = { mod: 0, code: 0x28 };
-    row.K3 = { mod: 0, code: 0x2A };
-    return true;
-  }
-  /* 上一版出厂 K3 是 Esc。K3 仍是单独的 Esc、没有宏时，换成退格。 */
-  function liftEscFactory(row) {
-    if (!row || !plainFactory(row.K3, 0x29)) return false;
-    row.K3 = { mod: 0, code: 0x2A };
-    return true;
-  }
-  function loadKeymap() {
+  function loadKeymap(baseline) {
     var out = {};
     UI_LAYERS.forEach(function (name) { out[name] = blankKeys(); });
     try {
       var saved = JSON.parse(localStorage.getItem("aikbd-keys") || "{}");
+      if (baseline) saved = saved._baseline || saved;
       UI_LAYERS.forEach(function (name) {
         var row = saved[name];
         if (!row) return;
@@ -248,26 +238,75 @@
         });
       });
     } catch (err) {}
-    if (!localStorage.getItem("aikbd-dial-dir")) {
-      UI_LAYERS.forEach(function (name) {
-        var row = out[name];
-        if (!row.down.mod && row.down.code === 0xF1 && !row.up.mod && row.up.code === 0xF2 && !row.down.steps && !row.up.steps) {
-          row.down.code = 0xF2;
-          row.up.code = 0xF1;
-        }
-      });
-      localStorage.setItem("aikbd-keys", JSON.stringify(out));
-      localStorage.setItem("aikbd-dial-dir", "1");
-    }
-    var lifted = false;
-    UI_LAYERS.forEach(function (name) {
-      if (liftOldFactory(out[name]) || liftEscFactory(out[name])) lifted = true;
-    });
-    if (lifted) localStorage.setItem("aikbd-keys", JSON.stringify(out));
     return out;
   }
+  function copyRow(row) { return JSON.parse(JSON.stringify(row)); }
+
+  function normalizeDelay(ms) {
+    return Math.max(30, Math.min(2500, Math.round((Number(ms) || 100) / 10) * 10));
+  }
+  function bindingSignature(binding) {
+    var steps = binding.steps || [];
+    var macro = steps.length < 2 ? [] : steps.map(function (s) {
+      return [s.mod & 15, s.code & 255, normalizeDelay(s.delay)];
+    });
+    return JSON.stringify([binding.mod, binding.code, macro]);
+  }
+  function changedSlots(name) {
+    return KEY_SLOTS.filter(function (slot) {
+      return bindingSignature(keymap[name][slot]) !== bindingSignature(baseKeys[name][slot]);
+    });
+  }
   function saveKeymap() {
-    localStorage.setItem("aikbd-keys", JSON.stringify(keymap));
+    // Store drafts and their last known keyboard snapshot in the same operation.
+    try {
+      localStorage.setItem("aikbd-keys", JSON.stringify(Object.assign({ _baseline: baseKeys }, keymap)));
+    } catch { setStatus("saveFail"); }
+    paintDrafts();
+  }
+  function mergeLayer(name, deviceRow) {
+    var changed = changedSlots(name);
+    baseKeys[name] = copyRow(deviceRow);
+    KEY_SLOTS.forEach(function (slot) {
+      if (!changed.includes(slot)) keymap[name][slot] = copyRow(deviceRow[slot]);
+    });
+  }
+  function restoreLayer() {
+    if (keyReadBusy || keyWriteBusy || resetBusy) return;
+    keymap[view] = copyRow(baseKeys[view]);
+    macroPick = 0;
+    keyMod = keySlot ? keymap[view][keySlot].mod & 15 : 0;
+    saveKeymap();
+    paintKeys();
+    setStatus("restored");
+  }
+  function paintDrafts() {
+    var area = document.getElementById("draftActions");
+    if (!area) return;
+    var busy = keyReadBusy || keyWriteBusy || resetBusy;
+    var usb = !!(hidDev && hidDev.opened);
+    var dirty = changedSlots(view);
+    area.hidden = !dirty.length || editTab === "other";
+    document.getElementById("stage").classList.toggle("has-drafts", !area.hidden);
+    var apply = document.getElementById("applyKeys");
+    apply.disabled = busy || !usb;
+    apply.textContent = t(keyWriteBusy ? "writing" : usb ? "writeLayer" : "needUsb");
+    apply.title = t("applyHint");
+    document.getElementById("restoreKeys").disabled = busy;
+    document.querySelectorAll(".app[data-layer]").forEach(function (el) {
+      var pending = changedSlots(el.dataset.layer).length > 0;
+      el.classList.toggle("has-draft", pending);
+      el.title = pending ? t("draftHint") : "";
+    });
+    document.querySelectorAll(".select-box[data-slot]").forEach(function (el) {
+      el.classList.toggle("has-draft", dirty.includes(el.dataset.slot));
+    });
+    document.querySelector(".reset-btn").disabled = busy || imageBusy || powerBusy || !!applyingLight;
+    var upload = document.querySelector("[data-act='sendImage']");
+    if (upload) upload.disabled = !usb || !screens[view] || imageBusy || resetBusy;
+    var light = document.getElementById("sendLight");
+    if (light) light.disabled = !linked() || resetBusy || !!applyingLight;
+    paintPowerButton();
   }
   function lightLeaf(src) {
     var out = { effect: "solid", r: 0, g: 255, b: 0, brightness: 4, speed: 25 };
@@ -321,21 +360,27 @@
       return {};
     }
   }
+  function validMinutes(value) {
+    if (value === "" || value == null) return false;
+    var n = Number(value);
+    return Number.isInteger(n) && n >= 0 && n <= 999;
+  }
   function loadPower() {
     try {
       var data = JSON.parse(localStorage.getItem("aikbd-power") || "{}");
-      var n = function (v) {
-        var x = Math.round(Number(v));
-        if (!Number.isFinite(x) || x < 0) return 0;
-        return Math.min(999, x);
-      };
-      return { sleep: n(data && data.sleep), off: n(data && data.off) };
-    } catch (err) {
-      return { sleep: 0, off: 0 };
-    }
+      if (validMinutes(data.sleep) && validMinutes(data.off)) return data;
+    } catch { /* no previously saved timer pair */ }
+    return { sleep: "", off: "" };
   }
   keymap = loadKeymap();
+  baseKeys = loadKeymap(true);
   lights = loadLights();
+  try {
+    var savedEvents = JSON.parse(localStorage.getItem("kb3c-applied-events") || "{}");
+    TASK_LAYERS.forEach(function (name) {
+      if (savedEvents[name] && savedEvents[name].mode === "event") eventLights[name] = blankLight(savedEvents[name]);
+    });
+  } catch { /* no active events */ }
   screens = loadScreens();
   readings = loadReadings();
 
@@ -367,7 +412,7 @@
   }
   function isOurHid(dev) {
     var vid = dev && dev.vendorId;
-    if (vid !== 0x4c4a && vid !== 0x4a4c) return false;
+    if ((vid !== 0x4c4a && vid !== 0x4a4c) || dev.productId !== 0x4155) return false;
     return (dev.collections || []).some(function (c) { return c.usagePage === 0xff00; });
   }
   function linked() {
@@ -377,17 +422,21 @@
     setSlot("link", on);
     var off = slotBtn("link") && slotBtn("link").querySelector(".when-off");
     var onEl = slotBtn("link") && slotBtn("link").querySelector(".when-on");
-    if (off) off.textContent = t("link");
-    if (onEl) onEl.textContent = t("linked");
+    var btn = slotBtn("link");
+    if (btn) {
+      btn.disabled = connecting;
+      btn.setAttribute("aria-label", t(on ? "unlink" : "link"));
+    }
+    if (off) off.textContent = t(connecting ? "searching" : "link");
+    if (onEl) onEl.textContent = t("unlink");
   }
   function xorRange(buf, n) {
     var sum = 0;
     for (var i = 0; i < n; i++) sum ^= buf[i];
     return sum & 255;
   }
-  function packKeys(name) {
+  function packKeys(name, keys = keymap[name]) {
     var b = new Uint8Array(HID_REPORT_LEN);
-    var keys = keymap[name];
     b[0] = 0xBC;
     b[1] = 1;
     b[2] = UI_LAYERS.indexOf(name);
@@ -401,9 +450,9 @@
   function macroReal(steps) {
     return (steps || []).filter(function (step) { return step && step.code; }).slice(0, MACRO_N);
   }
-  function packMacro(name, slot) {
+  function packMacro(name, slot, keys = keymap[name]) {
     var b = new Uint8Array(HID_REPORT_LEN);
-    var steps = macroReal(keymap[name][slot] && keymap[name][slot].steps);
+    var steps = macroReal(keys[slot] && keys[slot].steps);
     var n = steps.length >= 2 ? steps.length : 0;
     b[0] = 0xC1;
     b[1] = 1;
@@ -412,9 +461,7 @@
     b[4] = n;
     steps.forEach(function (step, i) {
       if (!n || i >= n) return;
-      var gap = Math.round((Number(step.delay) || 100) / 10);
-      if (gap < 1) gap = 1;
-      if (gap > 250) gap = 250;
+      var gap = normalizeDelay(step.delay) / 10;
       b[5 + i * 3] = step.mod & 15;
       b[6 + i * 3] = step.code & 255;
       b[7 + i * 3] = gap;
@@ -432,10 +479,11 @@
     b[4] = xorRange(b, 4);
     return b;
   }
-  function parseMacro(buf) {
-    if (!buf || buf[0] !== 0xC1 || buf[1] !== 1) return null;
+  function parseMacro(buf, name, slot) {
+    if (!buf || buf.length < 6 || buf[0] !== 0xC1 || buf[1] !== 1 ||
+        buf[2] !== UI_LAYERS.indexOf(name) || buf[3] !== MACRO_SLOTS.indexOf(slot)) return null;
     var n = buf[4] || 0;
-    if (n > MACRO_N) return null;
+    if (n === 1 || n > MACRO_N || buf.length < 6 + 3 * n) return null;
     var end = 5 + n * 3;
     if (xorRange(buf, end) !== buf[end]) return null;
     var steps = [];
@@ -444,7 +492,7 @@
       steps.push({
         mod: buf[5 + i * 3] & 15,
         code: buf[6 + i * 3] & 255,
-        delay: Math.max(10, Math.min(2500, gap * 10))
+        delay: normalizeDelay(gap * 10)
       });
     }
     return steps;
@@ -461,9 +509,8 @@
     var ev = TASK_LAYERS.indexOf(name) >= 0 ? phaseEvent(name) : (meta.event || "idle");
     return meta.events[ev] || meta.events.idle;
   }
-  function packLight(name) {
+  function packLight(name, meta = lights[name] || blankLight()) {
     var b = new Uint8Array(HID_REPORT_LEN);
-    var meta = lights[name] || blankLight();
     var off = meta.mode === "off";
     var lit = off ? null : deviceLeaf(name, meta);
     var fx = { solid: 1, breathe: 2, rainbow: 3, marquee: 4 };
@@ -497,259 +544,585 @@
     pkt[2] = pkt[0] ^ pkt[1];
     return pkt;
   }
-  function packUsage() {
-    var b = new Uint8Array(HID_REPORT_LEN);
-    b[0] = 0xB5;
-    b[1] = 1;
-    b[2] = 0;
-    var date0 = 3 + HOST_ORDER.length;
-    HOST_ORDER.forEach(function (name, i) {
-      var row = readings[name];
-      var at = date0 + i * 3;
-      if (!AUTO[name] || !row || typeof row.tokens !== "number") {
-        b[3 + i] = 0xFF;
-        return;
+  // The wire order is Claude, Cursor, Codex. UI and firmware layer order differ.
+  // Stock firmware has no BLE quota handler. Only opt in on compatible hardware.
+  var enhancedBle = false;
+  var syncState = {}, bleNotify = null, notifyWait = null;
+  var syncSequence = 0, connectionId = 0, reconnectTimer = 0;
+  var queuedRows = new Map();
+  var syncBusy = false;
+  var SYNC_STATES = {
+    offline: ["未连接", "Offline"], wait: ["等待读数", "Waiting"],
+    sending: ["发送中", "Sending"], ok: ["设备已确认", "Confirmed"],
+    sleep: ["休眠待显示", "Asleep"], hidden: ["待显示", "Stored"],
+    lost: ["未收到回执", "No reply"],
+    desktop: ["仅电脑端", "Desktop only"], unsupported: ["请用 USB", "Use USB"],
+    stale: ["旧数据", "Stale"], failed: ["读取失败", "Read failed"],
+    legacy: ["已发未确认", "Unverified"], missing: ["暂无数据", "No data"], login: ["请登录", "Sign in"]
+  };
+
+  function isRecent(row) {
+    return !!row && !row.invalid && Number.isFinite(row.tokens) && row.at > Date.now() - 150000 && row.at <= Date.now();
+  }
+  function usageStatus(name) {
+    var row = readings[name];
+    if (row && Number.isFinite(row.tokens)) {
+      if (!isRecent(row)) return "stale";
+      if (!linked() || (bleChar && !hidDev && !enhancedBle)) return "desktop";
+      return syncState[name] || "wait";
+    }
+    if (usageErrors[name]) return usageErrors[name];
+    return usageBusy ? "wait" : "missing";
+  }
+  function periodLabel(seconds) {
+    if (!seconds || !Number.isFinite(seconds)) return lang === "zh" ? "当前周期" : "Current";
+    if (seconds % 86400 === 0) return seconds / 86400 + (lang === "zh" ? " 天" : " days");
+    if (seconds % 3600 === 0) return seconds / 3600 + (lang === "zh" ? " 小时" : " hours");
+    return Math.round(seconds / 60) + (lang === "zh" ? " 分钟" : " min");
+  }
+  function usageDetail(name) {
+    var zh = lang === "zh", row = readings[name];
+    var reason = {
+      login: zh ? "请在对应应用中登录后刷新。" : "Sign in to the app and refresh.",
+      missing: zh ? "未发现本机数据。" : "No local source found.",
+      failed: zh ? "未能获取用量，请检查服务连接或登录状态。" : "Check your connection or sign-in and refresh."
+    }[usageErrors[name]];
+    if (!row) return reason || (zh ? "正在等待读数…" : "Waiting for a sample…");
+    var source = row.source === "local" ? (zh ? "本地样本" : "Local sample") : (zh ? "在线查询" : "Online");
+    var time = row.at ? new Date(row.at).toLocaleString(zh ? "zh-CN" : "en-GB", { hour12: false }) : "—";
+    return [source, time, reason].filter(Boolean).join(" · ");
+  }
+  function paintUsageDetails() {
+    var sheet = document.getElementById("usageSheet");
+    if (!sheet || !sheet.open) return;
+    var zh = lang === "zh";
+    var rows = document.getElementById("usageRows");
+    rows.replaceChildren();
+    function add(parent, tag, className, content) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (content != null) node.textContent = content;
+      parent.appendChild(node);
+      return node;
+    }
+    TASK_LAYERS.forEach(function (name) {
+      var row = readings[name], state = usageStatus(name);
+      var card = add(rows, "section", "usage-row");
+      card.dataset.state = state;
+      var head = add(card, "div", "usage-summary");
+      var icon = add(head, "img");
+      icon.src = "assets/icon-" + name.toLowerCase() + ".png";
+      icon.alt = "";
+      add(head, "b", "", name);
+      add(head, "small", "", SYNC_STATES[state][zh ? 0 : 1]);
+      if (row && Number.isFinite(row.tokens)) {
+        var periods = Array.isArray(row.periods) && row.periods.length > 1 ? row.periods : [row];
+        periods.forEach(function (p) {
+          var item = add(card, "div", "period");
+          add(item, "div", "", periodLabel(p.seconds));
+          var track = add(item, "div", "track");
+          add(track, "i").style.width = p.tokens + "%";
+          add(item, "span", p.tokens <= 10 ? "low" : "", p.tokens + "%");
+          add(item, "small", "", p.reset ? (zh ? "重置 " : "Resets ") + p.reset : (zh ? "重置时间未知" : "Reset unknown"));
+        });
       }
-      b[3 + i] = Math.max(0, Math.min(100, row.tokens | 0));
-      var parts = String(row.reset || "").split("-");
-      var y = Number(parts[0]);
-      var mo = Number(parts[1]);
-      var d = Number(parts[2]);
-      if (!y || !mo || !d) return;
-      b[at] = Math.max(0, Math.min(255, y - 2000));
-      b[at + 1] = mo;
-      b[at + 2] = d;
+      add(card, "small", "detail", usageDetail(name));
     });
-    b[31] = xorRange(b, 31);
-    return b;
+    var messages = hidDev && hidDev.opened
+      ? ["USB 已连接。未确认表示已发送，设备未提供额度回执。", "USB connected. Unverified means sent without a receipt."]
+      : bleChar && enhancedBle
+        ? ["确认表示设备已接收读数，实际显示取决于当前页面。", "A receipt confirms storage, not physical display."]
+        : bleChar
+          ? ["原厂蓝牙模式仅在电脑显示额度。同步到键盘请使用 USB。", "Stock Bluetooth shows usage here. Use USB for keyboard quota."]
+          : ["当前为本机预览。Codex 主读数采用最长周期。", "Desktop preview. Codex shows the longest period by default."];
+    document.getElementById("usageTransport").textContent = messages[zh ? 0 : 1];
+    var refresh = document.getElementById("refreshDetails");
+    refresh.disabled = usageBusy;
+    refresh.textContent = t(usageBusy ? "used" : "usage");
+  }
+  function paintSync() {
+    paintTask();
+    var bar = document.getElementById("syncBar");
+    if (!bar) return;
+    var usb = hidDev && hidDev.opened;
+    var link = document.getElementById("transport");
+    link.classList.toggle("online", !!linked());
+    link.textContent = usb ? "USB" : bleChar ? "Bluetooth LE" : (lang === "zh" ? "本机预览" : "Desktop preview");
+    document.getElementById("layerName").textContent = view.replace("Custom", lang === "zh" ? "自定义 " : "Custom ");
+    document.getElementById("layerNo").textContent = UI_LAYERS.indexOf(view) + 1;
+    TASK_LAYERS.forEach(function (name) {
+      var el = bar.querySelector('[data-sync="' + name + '"]');
+      var row = readings[name], state = usageStatus(name);
+      var has = row && Number.isFinite(row.tokens);
+      el.dataset.state = state;
+      var stamp = row && row.at ? new Date(row.at).toTimeString().slice(0, 5) : "—";
+      el.previousElementSibling.textContent = has ? row.tokens + "%" : "—";
+      el.textContent = SYNC_STATES[state][lang === "zh" ? 0 : 1] + (row && row.at ? " · " + stamp : "");
+      var detail = {
+        lost: ["请检查连接与固件版本，设备没有返回匹配的读数。", "No matching receipt. Check connection and firmware."],
+        hidden: ["键盘已接收。当前显示其他层或语音波形。", "Received while another layer or voice mode is active."],
+        desktop: ["额度仅在电脑端显示。", "Quota is shown on this computer only."],
+        unsupported: ["蓝牙通知不可用，请检查固件或通过 USB 连接。", "BLE notifications unavailable. Check firmware or use USB."],
+        legacy: ["已发送，但当前固件未返回额度确认。", "Sent without a quota receipt from the firmware."]
+      }[state];
+      el.title = [detail && detail[lang === "zh" ? 0 : 1], usageDetail(name),
+        row && periodLabel(row.seconds), row && row.reset && (lang === "zh" ? "重置 " : "Reset ") + row.reset
+      ].filter(Boolean).join(" · ");
+    });
+    paintUsageDetails();
+  }
+  function syncLinkChanged() {
+    connectionId++;
+    queuedRows.clear();
+    syncState = {};
+    if (notifyWait) notifyWait.finish(null);
+    if (reconnectTimer) clearTimeout(reconnectTimer);
+    paintSync();
+    paintScreenLink();
+    paintDrafts();
+  }
+  function quotaDate(row) {
+    var value = String(row.reset || "").split("-").map(Number);
+    if (value.length !== 3 || !value.every(Number.isInteger)) return null;
+    var y = value[0], m = value[1], d = value[2];
+    if (y < 2000 || y > 2255 || m < 1 || m > 12 || d < 1 || d > new Date(y, m, 0).getDate()) return null;
+    return value;
+  }
+  function quotaPacket(name, row, seq, usb) {
+    var slot = HOST_ORDER.indexOf(name);
+    var p = new Uint8Array(usb ? HID_REPORT_LEN : 10);
+    p.set([0xB5, usb ? 1 : 2, seq]);
+    var parts = quotaDate(row);
+    var at = usb ? 10 + 3 * slot : 5;
+    if (usb) {
+      p.fill(255, 3, 10);
+      p[3 + slot] = row.tokens;
+    } else {
+      p[3] = slot;
+      p[4] = row.tokens;
+    }
+    if (parts) p.set([parts[0] - 2000, parts[1], parts[2]], at);
+    var last = usb ? 31 : 9;
+    p[last] = xorRange(p, last);
+    return p;
+  }
+  function receiptState(data, expected) {
+    if (!data) return "";
+    var p = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+    if (p[0] === 1) p = p.subarray(1);
+    if (p.length < 10 || p[0] !== 0xB6 || p[1] !== 2 || xorRange(p, 10)) return "";
+    for (var i = 2; i <= 7; i++) if (p[i] !== expected[i]) return "";
+    return ["", "ok", "sleep", "hidden"][p[8]] || "";
+  }
+  function onReceipt(event) {
+    if (event.target !== bleNotify || !notifyWait) return;
+    var result = receiptState(event.target.value, notifyWait.expected);
+    if (result) notifyWait.finish(result);
+  }
+  async function sendReading(name, row, epoch) {
+    var seq = syncSequence = syncSequence % 255 + 1;
+    var expected = quotaPacket(name, row, seq, false);
+    var dev = hidDev && hidDev.opened ? hidDev : null;
+    if (!dev && !enhancedBle) return "desktop";
+    if (!dev && !bleNotify) return "unsupported";
+    for (var attempt = 0; attempt < 2 && epoch === connectionId; attempt++) {
+      try {
+        var state = await runHid(async function () {
+          if (epoch !== connectionId || row !== readings[name]) return "";
+          if (dev) {
+            var id = featureReportId(dev);
+            await withTimeout(dev.sendFeatureReport(id, quotaPacket(name, row, seq, true)), HID_TIMEOUT_MS);
+            var data = await withTimeout(dev.receiveFeatureReport(id), HID_TIMEOUT_MS);
+            var result = receiptState(data, expected);
+            if (result) return result;
+            var bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+            var tag = bytes[bytes[0] === 1 ? 1 : 0];
+            return tag === 0xBC || tag === 0xC1 ? "legacy" : "";
+          }
+          var reply = new Promise(function (resolve) {
+            notifyWait = { expected: expected, finish: resolve };
+          });
+          try {
+            await withTimeout(writeBle(bleChar, expected), 900);
+            return await withTimeout(reply, 750);
+          } finally {
+            notifyWait = null;
+          }
+        });
+        if (state) return state;
+      } catch (err) { /* retry once with the same sequence */ }
+    }
+    return "lost";
+  }
+  async function pushUsageNow(names) {
+    if (!linked()) return;
+    if (!hidDev && bleChar && !enhancedBle) {
+      (names || TASK_LAYERS).forEach(function (name) {
+        if (isRecent(readings[name])) syncState[name] = "desktop";
+      });
+      if (started) paintSync();
+      return;
+    }
+    (names || TASK_LAYERS).forEach(function (name) {
+      if (isRecent(readings[name])) queuedRows.set(name, readings[name]);
+    });
+    if (syncBusy) return;
+    syncBusy = true;
+    try {
+      while (queuedRows.size) {
+        var name = queuedRows.keys().next().value;
+        var row = queuedRows.get(name), epoch = connectionId;
+        queuedRows.delete(name);
+        if (row !== readings[name] || !isRecent(row)) continue;
+        syncState[name] = "sending";
+        paintSync();
+        var result = await sendReading(name, row, epoch);
+        if (epoch === connectionId && readings[name] === row) syncState[name] = result;
+        paintSync();
+      }
+    } finally {
+      syncBusy = false;
+    }
+  }
+  async function writeBle(ch, bytes) {
+    if (ch.writeValueWithoutResponse && ch.properties.writeWithoutResponse) {
+      return ch.writeValueWithoutResponse(bytes);
+    }
+    return ch.writeValue(bytes);
   }
   async function sendPkt(pkt, timeout) {
     if (hidDev && hidDev.opened) {
+      var usb = usbSession();
       return runHid(async function () {
-        await withTimeout(hidDev.sendFeatureReport(featureReportId(hidDev), pkt), timeout || HID_TIMEOUT_MS, "send-timeout");
+        await usb.send(pkt, timeout);
         return true;
       });
     }
     if (bleChar) {
-      var bytes = pkt.slice(0, 10);
-      try {
-        if (bleChar.writeValueWithoutResponse) await bleChar.writeValueWithoutResponse(bytes);
-        else await bleChar.writeValue(bytes);
-        return true;
-      } catch (err) {
+      // BLE firmware supports light, power and reset here. Never truncate other operations.
+      var len = { 0xBD: 10, 0xBE: 7, 0xBF: 3 }[pkt[0]];
+      if (!len) return false;
+      var ch = bleChar;
+      return runHid(async function () {
+        if (ch !== bleChar) return false;
         try {
-          await bleChar.writeValue(bytes);
+          await withTimeout(writeBle(ch, pkt.slice(0, len)), 1200);
           return true;
-        } catch (err2) {
-          bleChar = null;
-          bleDev = null;
-          if (!hidDev || !hidDev.opened) markLink(false);
+        } catch (err) {
           return false;
         }
-      }
+      });
     }
     return false;
   }
+  // Keep all packets of a layer transaction on the same physical connection.
+  function usbSession() {
+    var dev = hidDev, epoch = connectionId;
+    function check() {
+      if (!dev || dev !== hidDev || !dev.opened || connectionId !== epoch) throw new Error("usb-disconnected");
+    }
+    async function send(packet, timeout) {
+      check();
+      await withTimeout(dev.sendFeatureReport(featureReportId(dev), packet), timeout || HID_TIMEOUT_MS);
+      check();
+    }
+    async function ask(packet) {
+      await send(packet);
+      check();
+      var data = await withTimeout(dev.receiveFeatureReport(featureReportId(dev)), HID_TIMEOUT_MS);
+      check();
+      var bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+      return bytes[0] === 1 ? bytes.subarray(1) : bytes;
+    }
+    return { send, ask, check };
+  }
+
+  async function readLayer(usb, name) {
+    var layer = UI_LAYERS.indexOf(name);
+    var request = new Uint8Array(HID_REPORT_LEN);
+    request.set([0xBC, 0, layer]);
+    request[13] = xorRange(request, 13);
+    var data = await usb.ask(request);
+    if (data.length < 14 || data[0] !== 0xBC || data[1] !== 1 || data[2] !== layer ||
+        xorRange(data, 13) !== data[13]) throw new Error("keys-invalid");
+    var row = {};
+    KEY_SLOTS.forEach(function (slot, i) {
+      row[slot] = { mod: data[3 + i * 2], code: data[4 + i * 2] };
+    });
+    for (const slot of MACRO_SLOTS) {
+      var steps = parseMacro(await usb.ask(packMacroRead(name, slot)), name, slot);
+      if (!steps) throw new Error("macro-invalid");
+      if (steps.length) row[slot].steps = steps;
+    }
+    return row;
+  }
+
   async function pushKeys(name) {
-    if (!linked()) return false;
-    var pkts = [packKeys(name)].concat(MACRO_SLOTS.map(function (slot) { return packMacro(name, slot); }));
-    try {
-      for (var i = 0; i < pkts.length; i++) {
-        var ok = await sendPkt(pkts[i]);
-        if (!ok) throw new Error("send");
-      }
-      setStatus(SLOT_STATUS[keySlot] || "keysWritten");
-      return true;
-    } catch (err) {
-      setStatus("keysFail");
+    if (keyReadBusy || keyWriteBusy || resetBusy || !hidDev || !hidDev.opened) return false;
+    var changes = changedSlots(name);
+    if (!changes.length) return false;
+    var draft = copyRow(keymap[name]);
+    if (changes.some(function (slot) {
+      var steps = draft[slot].steps || [];
+      return steps.length > MACRO_N || (steps.length > 1 && steps.some(function (s) { return !s.code; }));
+    })) {
+      setStatus("macroIncomplete");
       return false;
     }
+    var usb = usbSession();
+    keyWriteBusy = true;
+    paintDrafts();
+    setStatus("writing");
+    try {
+      var confirmed = await runHid(async function () {
+        // The device accepts a whole row for keys but separate packets for macros.
+        // Refresh first so a change made by another editor is never blindly replaced.
+        var target = await readLayer(usb, name);
+        changes.forEach(function (slot) { target[slot] = draft[slot]; });
+        await usb.send(packKeys(name, target));
+        for (const slot of changes) {
+          if (MACRO_SLOTS.includes(slot)) await usb.send(packMacro(name, slot, target));
+        }
+        var actual = await readLayer(usb, name);
+        if (KEY_SLOTS.some(function (slot) {
+          return bindingSignature(target[slot]) !== bindingSignature(actual[slot]);
+        })) throw new Error("verify-keys");
+        return actual;
+      });
+      usb.check();
+      // Inputs are still responsive while USB is busy. Keep later edits pending.
+      KEY_SLOTS.forEach(function (slot) {
+        if (bindingSignature(keymap[name][slot]) === bindingSignature(draft[slot])) {
+          keymap[name][slot] = copyRow(confirmed[slot]);
+        }
+      });
+      baseKeys[name] = confirmed;
+      saveKeymap();
+      if (view === name) {
+        if (started) paintKeys();
+        setStatus(changedSlots(name).length ? "draftHint" : "keysWritten");
+      }
+      return true;
+    } catch {
+      setStatus("keysFail");
+      return false;
+    } finally {
+      keyWriteBusy = false;
+      paintDrafts();
+    }
   }
-  async function pushLight(name) {
-    var ok = await sendPkt(packLight(name));
-    if (!ok && linked()) setStatus("lightFail");
-    else if (ok) {
-      sentLightSig[name] = name + ":" + lights[name].mode;
-      lightSentAt[name] = Date.now();
+
+  async function pushLight(name, meta) {
+    var packet = packLight(name, meta);
+    var sig = packet.slice(0, 10).join(",");
+    if (sentLightSig[name] === sig) return true;
+    sentLightSig[name] = sig;
+    var epoch = connectionId;
+    var ok = await sendPkt(packet).catch(function () { return false; });
+    if (!ok && epoch === connectionId && sentLightSig[name] === sig) {
+      delete sentLightSig[name];
+      if (linked()) setStatus("lightFail");
     }
     return ok;
   }
-  function scheduleLightPush() {
-    clearTimeout(lightTimer);
-    lightTimer = setTimeout(function () { pushLight(view); }, 200);
+  async function commitLight(name) {
+    if (!linked() || applyingLight || resetBusy) return false;
+    applyingLight = name;
+    var applied = copyRow(lights[name]), epoch = connectionId;
+    paintDrafts();
+    try {
+      delete sentLightSig[name];
+      if (!await pushLight(name, applied) || connectionId !== epoch) return false;
+      if (AUTO[name] && applied.mode === "event") eventLights[name] = applied;
+      else delete eventLights[name];
+      localStorage.setItem("kb3c-applied-events", JSON.stringify(eventLights));
+      if (view === name) setStatus(JSON.stringify(applied) === JSON.stringify(lights[name]) ? "lightSent" : "lightSaved");
+      return true;
+    } catch {
+      setStatus("saveFail");
+      return false;
+    } finally {
+      applyingLight = "";
+      paintDrafts();
+      if (linked() && epoch === connectionId && eventLights[name]) pushLight(name, eventLights[name]);
+    }
   }
   async function pushPower(mins) {
     return sendPkt(packPower(mins));
   }
+  function paintPowerButton() {
+    var apply = document.querySelector(".power-apply");
+    if (!apply) return;
+    var sleep = document.querySelector("[data-power='sleep']");
+    var off = document.querySelector("[data-power='off']");
+    apply.disabled = powerBusy || resetBusy || !validMinutes(sleep.value) || !validMinutes(off.value);
+    apply.textContent = linked() ? (lang === "zh" ? "应用" : "Apply") : (lang === "zh" ? "保存" : "Save");
+  }
   async function commitPower() {
     var sleepEl = document.querySelector("[data-power='sleep']");
     var offEl = document.querySelector("[data-power='off']");
-    if (!sleepEl || !offEl) return;
-    function clamp(v) {
-      var x = Math.round(Number(v));
-      if (!Number.isFinite(x) || x < 0) return 0;
-      return Math.min(999, x);
-    }
-    var mins = { sleep: clamp(sleepEl.value), off: clamp(offEl.value) };
-    sleepEl.value = String(mins.sleep);
-    offEl.value = String(mins.off);
-    localStorage.setItem("aikbd-power", JSON.stringify(mins));
-    var ok = await pushPower(mins);
-    if (!linked()) setStatus("powerLocal");
-    else if (ok) setStatus("powerWritten");
-    else setStatus("powerFail");
-  }
-  async function pushUsageNow() {
-    if (!hidDev || !hidDev.opened) return false;
-    if (!TASK_LAYERS.some(function (name) { return readings[name] && typeof readings[name].tokens === "number"; })) return false;
-    var ok = await sendPkt(packUsage());
-    if (ok) setStatus("usageWritten");
-    return ok;
-  }
-  async function pullKeys(name) {
-    if (!hidDev || !hidDev.opened) return null;
-    var layer = UI_LAYERS.indexOf(name);
-    return runHid(async function () {
-      var ask = new Uint8Array(HID_REPORT_LEN);
-      ask[0] = 0xBC;
-      ask[1] = 0;
-      ask[2] = layer;
-      ask[13] = xorRange(ask, 13);
-      var reportId = featureReportId(hidDev);
-      await withTimeout(hidDev.sendFeatureReport(reportId, ask), HID_TIMEOUT_MS, "send-timeout");
-      var viewBuf = await withTimeout(hidDev.receiveFeatureReport(reportId), HID_TIMEOUT_MS, "read-timeout");
-      var p = new Uint8Array(viewBuf.buffer, viewBuf.byteOffset, viewBuf.byteLength);
-      if (p[0] === 0x01 && p[1] === 0xBC) p = p.subarray(1);
-      if (p[0] !== 0xBC || p[1] !== 1 || p[2] !== layer || xorRange(p, 13) !== p[13]) return null;
-      var row = {};
-      KEY_SLOTS.forEach(function (slot, i) {
-        row[slot] = { mod: p[3 + i * 2] & 255, code: p[4 + i * 2] & 255 };
-      });
-      return row;
-    });
-  }
-  async function pullMacro(name, slot) {
-    if (!hidDev || !hidDev.opened) return null;
-    return runHid(async function () {
-      var reportId = featureReportId(hidDev);
-      await withTimeout(hidDev.sendFeatureReport(reportId, packMacroRead(name, slot)), HID_TIMEOUT_MS, "send-timeout");
-      var viewBuf = await withTimeout(hidDev.receiveFeatureReport(reportId), HID_TIMEOUT_MS, "read-timeout");
-      var p = new Uint8Array(viewBuf.buffer, viewBuf.byteOffset, viewBuf.byteLength);
-      if (p[0] === 0x01) p = p.subarray(1);
-      return parseMacro(p);
-    });
+    if (!sleepEl || !offEl || powerBusy || resetBusy ||
+        !validMinutes(sleepEl.value) || !validMinutes(offEl.value)) return;
+    var mins = { sleep: Number(sleepEl.value), off: Number(offEl.value) };
+    try { localStorage.setItem("aikbd-power", JSON.stringify(mins)); }
+    catch { setStatus("saveFail"); return; }
+    delete sleepEl.dataset.edited;
+    delete offEl.dataset.edited;
+    if (!linked()) { setStatus("powerLocal"); return; }
+    powerBusy = true;
+    paintDrafts();
+    var epoch = connectionId;
+    var ok = await pushPower(mins).catch(function () { return false; });
+    powerBusy = false;
+    paintDrafts();
+    setStatus(ok && epoch === connectionId ? "powerWritten" : "powerFail");
   }
   async function pullAllKeys() {
-    var next = {};
-    var lifted = [];
-    for (var i = 0; i < UI_LAYERS.length; i++) {
-      var name = UI_LAYERS[i];
-      var row = null;
-      try { row = await pullKeys(name); } catch (err) { row = null; }
-      if (!row) {
-        setStatus("keysReadFail");
-        return false;
+    if (keyReadBusy || keyWriteBusy || !hidDev || !hidDev.opened) return false;
+    var usb = usbSession(), next = {};
+    keyReadBusy = true;
+    paintDrafts();
+    setStatus("readingKeys");
+    try {
+      for (const name of UI_LAYERS) {
+        next[name] = await runHid(() => readLayer(usb, name));
       }
-      for (var s = 0; s < MACRO_SLOTS.length; s++) {
-        var slot = MACRO_SLOTS[s];
-        var mac = null;
-        try { mac = await pullMacro(name, slot); } catch (err) { mac = null; }
-        if (mac && mac.length >= 2) {
-          row[slot].steps = mac;
-          row[slot].mod = mac[0].mod & 255;
-          row[slot].code = mac[0].code & 255;
-        }
-      }
-      if (liftOldFactory(row) || liftEscFactory(row)) lifted.push(name);
-      next[name] = row;
+      usb.check();
+      UI_LAYERS.forEach(function (name) { mergeLayer(name, next[name]); });
+      if (keySlot) keyMod = keymap[view][keySlot].mod & 15;
+      saveKeymap();
+      if (started) paint();
+      setStatus(changedSlots(view).length ? "draftHint" : "keysRead");
+      return true;
+    } catch {
+      setStatus(linked() ? "keysReadFail" : "unplugged");
+      return false;
+    } finally {
+      keyReadBusy = false;
+      paintDrafts();
     }
-    UI_LAYERS.forEach(function (name) { keymap[name] = next[name]; });
-    saveKeymap();
-    paint();
-    for (var j = 0; j < lifted.length; j++) await pushKeys(lifted[j]);
-    setStatus(SLOT_STATUS[keySlot] || "keysRead");
-    return true;
   }
   async function openDev(dev) {
     if (!dev) return;
     if (!dev.opened) await withTimeout(dev.open(), 2000, "open-timeout");
     hidDev = dev;
+    syncLinkChanged();
+    sentLightSig = {};
     markLink(true);
     setStatus("linkedMsg");
-    await pushUsageNow();
-    await pullAllKeys();
-    for (var i = 0; i < UI_LAYERS.length; i++) await pushLight(UI_LAYERS[i]);
-    await pushPower(loadPower());
+    if (await pullAllKeys() && dev === hidDev) {
+      await pushUsageNow();
+      if (dev === hidDev) resumeEventLights();
+    }
   }
-  async function connectBleGranted() {
-    if (!navigator.bluetooth || !navigator.bluetooth.getDevices) return false;
-    var list = await navigator.bluetooth.getDevices();
-    var dev = (list || []).find(function (d) { return (d.name || "").indexOf(BLE_PREFIX) === 0; });
-    if (!dev) return false;
-    return attachBle(dev);
+  function resumeEventLights() {
+    TASK_LAYERS.forEach(function (name) {
+      if (linked() && eventLights[name]) pushLight(name, eventLights[name]);
+    });
+  }
+  async function connectUsb() {
+    if (!navigator.hid) return false;
+    var current = (await navigator.hid.getDevices()).find(isOurHid);
+    if (!current) {
+      var list = await navigator.hid.requestDevice({
+        filters: [0x4c4a, 0x4a4c].map(function (vendorId) {
+          return { vendorId, productId: 0x4155, usagePage: 0xff00, usage: 1 };
+        })
+      });
+      current = list.find(isOurHid);
+    }
+    if (!current) return false;
+    await openDev(current);
+    return true;
   }
   async function connectBle() {
     if (!navigator.bluetooth) return false;
+    // Discovery starts from the click. Wait for the selected transport only.
     var dev = await withTimeout(navigator.bluetooth.requestDevice({
-      filters: [{ namePrefix: BLE_PREFIX, services: [BLE_SERVICE] }]
+      filters: [{ namePrefix: BLE_PREFIX }], optionalServices: [BLE_SERVICE]
     }), 20000, "ble-timeout");
     return attachBle(dev);
   }
   async function attachBle(dev) {
-    var server = await withTimeout(dev.gatt.connect(), 8000, "ble-connect");
-    var service = await server.getPrimaryService(BLE_SERVICE);
-    bleChar = await service.getCharacteristic(BLE_WRITE);
+    var binding = connectionId;
+    var server, service, ch;
+    try {
+      server = await withTimeout(dev.gatt.connect(), 8000, "ble-connect");
+      service = await withTimeout(server.getPrimaryService(BLE_SERVICE), 4000);
+      ch = await withTimeout(service.getCharacteristic(BLE_WRITE), 4000);
+    } catch (err) {
+      if (dev !== bleDev && dev.gatt.connected) dev.gatt.disconnect();
+      throw err;
+    }
+    var notify = null;
+    if (enhancedBle) try {
+      notify = await withTimeout(service.getCharacteristic(0xae02), 2500);
+      await withTimeout(notify.startNotifications(), 2500);
+      notify.addEventListener("characteristicvaluechanged", onReceipt);
+    } catch (err) { notify = null; }
+    if (binding !== connectionId || !dev.gatt.connected) {
+      if (notify) notify.removeEventListener("characteristicvaluechanged", onReceipt);
+      if (dev !== bleDev && dev.gatt.connected) dev.gatt.disconnect();
+      return false;
+    }
+    bleNotify = notify;
+    bleChar = ch;
+    sentLightSig = {};
     bleDev = dev;
+    syncLinkChanged();
     dev.addEventListener("gattserverdisconnected", function () {
+      if (notify) notify.removeEventListener("characteristicvaluechanged", onReceipt);
       if (bleDev !== dev) return;
       bleDev = null;
       bleChar = null;
+      bleNotify = null;
       if (!hidDev || !hidDev.opened) {
         markLink(false);
         setStatus("unplugged");
+        syncLinkChanged();
+        var epoch = connectionId, tries = 0;
+        function retry() {
+          if (epoch !== connectionId || linked()) return;
+          attachBle(dev).catch(function () {
+            if (++tries < 4 && epoch === connectionId) reconnectTimer = setTimeout(retry, tries * 3000);
+          });
+        }
+        reconnectTimer = setTimeout(retry, 1500);
       }
-    });
+    }, { once: true });
     markLink(true);
     setStatus("linkedMsg");
-    for (var i = 0; i < UI_LAYERS.length; i++) await pushLight(UI_LAYERS[i]);
-    await pushPower(loadPower());
+    await pushUsageNow();
+    resumeEventLights();
     return true;
   }
-  async function connectKnown() {
+  async function connectKnown(kind, enhanced) {
+    if (connecting || linked() || keyReadBusy || keyWriteBusy || imageBusy) return;
+    syncLinkChanged(); // cancel any retry from an earlier connection
+    enhancedBle = kind === "ble" && !!enhanced;
+    connecting = true;
+    markLink(false);
+    setStatus("finding");
     try {
-      if (navigator.hid) {
-        var already = await navigator.hid.getDevices();
-        var prev = already.find(isOurHid);
-        if (prev) {
-          try { await openDev(prev); return; } catch (err) { hidDev = null; }
-        }
-      }
-      if (navigator.bluetooth) {
-        try { if (await connectBleGranted()) return; } catch (err) {}
-        try { if (await connectBle()) return; } catch (err) {}
-      }
-      if (!navigator.hid) {
-        setStatus("noLink");
-        return;
-      }
-      var list = await navigator.hid.requestDevice({
-        filters: [
-          { vendorId: 0x4c4a, usagePage: 0xff00, usage: 0x01 },
-          { vendorId: 0x4a4c, usagePage: 0xff00, usage: 0x01 }
-        ]
-      });
-      if (list[0]) await openDev(list[0]);
-      else setStatus("noLink");
-    } catch (err) {
+      var ok = await (kind === "usb" ? connectUsb() : connectBle());
+      if (!ok) setStatus("noLink");
+    } catch {
       setStatus("noLink");
+    } finally {
+      connecting = false;
+      markLink(linked());
     }
   }
   async function disconnect() {
-    try { if (hidDev && hidDev.opened) await hidDev.close(); } catch (err) {}
+    var usb = hidDev;
     hidDev = null;
-    try { if (bleDev && bleDev.gatt.connected) bleDev.gatt.disconnect(); } catch (err) {}
+    var dev = bleDev;
     bleDev = null;
     bleChar = null;
+    bleNotify = null;
+    syncLinkChanged();
+    try { if (dev && dev.gatt.connected) dev.gatt.disconnect(); } catch (err) {}
+    if (usb && usb.opened) usb.close().catch(function () {});
     markLink(false);
     setStatus("unplugged");
   }
@@ -773,30 +1146,13 @@
     if (!k.code) return slot === "K1" ? codeName(0xF7) : t("none");
     return keyLabel(k.mod, k.code);
   }
-  function fitSelectLabel(box) {
-    var label = box.querySelector(".pick-label");
-    var em = label && label.querySelector("em");
-    if (!label || !em) return;
-    var h = parseFloat(box.style.height);
-    if (!isFinite(h) || h <= 0) h = box.offsetHeight;
-    var size = h * 0.46;
-    label.style.fontSize = size + "px";
-    var guard = 0;
-    var room = Math.max(3, Math.ceil(size * 0.28));
-    while (label.clientWidth > 0 && em.scrollWidth > label.clientWidth - room && size > h * 0.26 && guard < 12) {
-      size *= 0.88;
-      label.style.fontSize = size + "px";
-      room = Math.max(3, Math.ceil(size * 0.28));
-      guard++;
-    }
-  }
   function paintSelectValues() {
     document.querySelectorAll(".select-box").forEach(function (box) {
       var slot = SELECT_SLOT[box.dataset.name];
       var em = box.querySelector(".pick-label em");
       if (!slot || !em) return;
       em.textContent = slotText(slot);
-      fitSelectLabel(box);
+      box.title = em.textContent;
     });
   }
   function macroSteps(slot) {
@@ -841,115 +1197,25 @@
     return document.querySelector(".shade-page.is-on");
   }
   function paint() {
+    paintSync();
     paintLang();
     paintKeys();
     paintLight();
     paintScreen();
     paintChoices();
   }
-  function lcdStageScale(lcd) {
-    var rect = lcd.getBoundingClientRect();
-    if (!lcd.offsetHeight || !rect.height) return 0;
-    return rect.height / lcd.offsetHeight;
+  function screenReading(row) {
+    if (!row || !Number.isFinite(row.tokens)) return { n: -1, state: "empty", footer: "NO DATA" };
+    var n = Math.max(0, Math.min(100, Math.round(row.tokens)));
+    var state = !isRecent(row) ? "stale" : (n <= 10 ? "low" : "fresh");
+    var date = quotaDate(row);
+    return { n: n, state: state, footer: date ? date.map(function (part) {
+      return String(part).padStart(2, "0");
+    }).join("-") : "REMAINING" };
   }
-  function baselineScreenY(el) {
-    var mark = document.createElement("span");
-    mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline;";
-    el.appendChild(mark);
-    var y = mark.getBoundingClientRect().top;
-    el.removeChild(mark);
-    return y;
-  }
-  function textInkBottomScreen(el, stage) {
-    var cs = getComputedStyle(el);
-    var fontSize = parseFloat(cs.fontSize) * stage;
-    if (!(fontSize > 0)) return null;
-    var canvas = document.createElement("canvas");
-    var ctx = canvas.getContext("2d");
-    var font = cs.fontStyle + " " + cs.fontWeight + " " + fontSize + "px " + cs.fontFamily;
-    ctx.font = font;
-    var text = el.textContent || "";
-    var scale = 4;
-    var pad = Math.ceil(fontSize) + 2;
-    canvas.width = Math.max(8, Math.ceil((ctx.measureText(text).width + pad * 2) * scale));
-    canvas.height = Math.max(8, Math.ceil((fontSize * 3 + pad * 2) * scale));
-    ctx = canvas.getContext("2d");
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.font = font;
-    ctx.fillStyle = "#fff";
-    ctx.textBaseline = "alphabetic";
-    var baseline = pad + fontSize;
-    ctx.fillText(text, pad, baseline);
-    var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-    var last = -1;
-    for (var y = 0; y < canvas.height; y++) {
-      for (var x = 0; x < canvas.width; x++) {
-        if (data[(y * canvas.width + x) * 4 + 3] > 16) {
-          last = y;
-          break;
-        }
-      }
-    }
-    if (last < 0) return null;
-    return baselineScreenY(el) + ((last + 1) / scale - baseline);
-  }
-  function svgInkBottomScreen(svg) {
-    var rect = svg.getBoundingClientRect();
-    if (!(rect.width > 0) || !(rect.height > 0)) return null;
-    var scale = 4;
-    var canvas = document.createElement("canvas");
-    canvas.width = Math.ceil(rect.width * scale) + 8;
-    canvas.height = Math.ceil(rect.height * scale) + 8;
-    var ctx = canvas.getContext("2d");
-    ctx.setTransform(scale, 0, 0, scale, 4, 4);
-    ctx.scale(rect.width / 10, rect.height / 16);
-    ctx.strokeStyle = "#9a9a9a";
-    ctx.lineWidth = 1.7;
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
-    ctx.stroke(new Path2D("M4.2 1 L9 4.6 L4.2 8 L9 11.4 L4.2 15 L4.2 1 M0.6 4.8 L4.2 8 M0.6 11.2 L4.2 8"));
-    var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-    var last = -1;
-    for (var y = 0; y < canvas.height; y++) {
-      for (var x = 0; x < canvas.width; x++) {
-        if (data[(y * canvas.width + x) * 4 + 3] > 16) {
-          last = y;
-          break;
-        }
-      }
-    }
-    if (last < 0) return null;
-    return rect.top + (last + 1 - 4) / scale;
-  }
-  function alignLcdBluetooth() {
-    var page = document.querySelector(".shade-page[data-page='3']");
-    if (!page) return;
-    var lcd = page.querySelector(".lcd");
-    var svg = page.querySelector(".lcd-bt svg");
-    var name = page.querySelector("[data-role='lcd-name']");
-    if (!lcd || !svg || !name || !name.textContent) return;
-    var stage = lcdStageScale(lcd);
-    if (!(stage > 0)) return;
-    svg.style.transform = "none";
-    var nameBottom = textInkBottomScreen(name, stage);
-    var svgBottom = svgInkBottomScreen(svg);
-    if (nameBottom == null || svgBottom == null) return;
-    var dpr = window.devicePixelRatio || 1;
-    var slice = 0.25;
-    var nameRow = Math.floor((nameBottom - slice) * dpr);
-    var svgRow = Math.floor((svgBottom - slice) * dpr);
-    var dy = ((nameRow - svgRow) / dpr) / stage;
-    svg.style.transform = "translateY(" + dy.toFixed(3) + "px)";
-  }
-  function watchLcdBluetooth() {
-    var lcd = document.querySelector(".shade-page[data-page='3'] .lcd");
-    if (!lcd) return;
-    if (window.ResizeObserver) {
-      new ResizeObserver(function () { alignLcdBluetooth(); }).observe(lcd);
-    }
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { alignLcdBluetooth(); }).catch(function () {});
-    }
+  function paintScreenLink() {
+    var mark = document.querySelector(".lcd-link");
+    if (mark) mark.dataset.link = (hidDev && hidDev.opened) ? "usb" : (bleChar ? "ble" : "idle");
   }
   function paintScreen() {
     var page = document.querySelector(".shade-page[data-page='3']");
@@ -958,36 +1224,39 @@
     var img = page.querySelector("[data-role='screen-preview']");
     var mins = loadPower();
     page.querySelectorAll("[data-power]").forEach(function (el) {
-      if (document.activeElement === el) return;
+      if (document.activeElement === el || el.dataset.edited) return;
       el.value = String(el.dataset.power === "sleep" ? mins.sleep : mins.off);
     });
-    var name = page.querySelector("[data-role='lcd-name']");
-    var quota = page.querySelector("[data-role='lcd-quota']");
-    var bt = page.querySelector(".lcd-bt");
-    var row = readings[view];
-    var has = !!(row && typeof row.tokens === "number");
-    var n = has ? Math.max(0, Math.min(100, row.tokens | 0)) : -1;
-    if (name) {
-      name.textContent = view === "Cursor" ? "Grok Build" : view;
-      name.classList.toggle("is-grok", view === "Cursor");
+    paintPowerButton();
+    var lcd = page.querySelector(".lcd");
+    var data = screenReading(readings[view]);
+    var pct = data.n < 0 ? "—" : data.n + "%";
+    var fill = Math.max(0, data.n) + "%";
+    var label = view.replace("Custom", "Custom ");
+    var preview = document.getElementById("devicePreview");
+    if (preview) {
+      preview.querySelector("span").textContent = label;
+      preview.querySelector("b").textContent = pct;
+      preview.querySelector("b").hidden = custom;
+      preview.querySelector("i").hidden = custom;
+      preview.style.setProperty("--quota", fill);
+      preview.dataset.reading = data.state;
+      var art = preview.querySelector("img");
+      art.hidden = !custom || !screens[view];
+      if (!art.hidden) art.src = screens[view];
     }
-    alignLcdBluetooth();
-    if (bt) bt.classList.toggle("is-on", linked());
     page.classList.toggle("is-auto", !custom);
-    page.querySelectorAll("[data-act='upload']").forEach(function (el) {
-      el.classList.toggle("dim", !custom);
-    });
-    if (quota) quota.hidden = custom;
-    var fill = page.querySelector("[data-role='lcd-fill']");
-    var pct = page.querySelector("[data-role='lcd-pct']");
-    var date = page.querySelector("[data-role='lcd-date']");
-    if (fill) fill.style.width = (n < 0 ? 0 : n) + "%";
-    if (pct) pct.textContent = n < 0 ? "" : (n + "%");
-    if (date) {
-      date.textContent = has && row.reset ? String(row.reset) : "";
-      date.hidden = !date.textContent;
-    }
-    if (!img) return;
+    paintScreenLink();
+    lcd.dataset.reading = data.state;
+    lcd.setAttribute("aria-label", (lang === "zh" ? "屏幕预览 " : "Screen preview ") + label +
+      (custom ? "" : " · " + pct + " · " + data.footer) +
+      (data.state === "stale" ? (lang === "zh" ? " · 数据已过期" : " · Stale data") : ""));
+    lcd.querySelector(".lcd-name").textContent = label;
+    lcd.querySelector(".lcd-quota").hidden = custom;
+    lcd.querySelector("[data-role='lcd-fill']").style.width = fill;
+    lcd.querySelector(".lcd-digits").textContent = data.n < 0 ? "—" : String(data.n);
+    lcd.querySelector(".lcd-footer").classList.toggle("is-label", !data.footer.includes("-"));
+    lcd.querySelector("[data-role='lcd-date']").textContent = data.footer;
     if (custom && screens[view]) {
       img.hidden = false;
       img.src = screens[view];
@@ -997,6 +1266,7 @@
     }
   }
   function paintLang() {
+    document.querySelectorAll("[data-zh]").forEach(function (el) { el.textContent = el.dataset[lang]; });
     var tabs = document.querySelectorAll(".tab-pick .pick-label");
     ["tabSingle", "tabCombo", "tabMacro", "tabScreen"].forEach(function (key, i) {
       if (!tabs[i]) return;
@@ -1007,6 +1277,7 @@
     if (usage) {
       var u0 = usage.querySelector(".when-off");
       var u1 = usage.querySelector(".when-on");
+      usage.setAttribute("aria-label", t("usage"));
       if (u0) u0.textContent = t("usage");
       if (u1) u1.textContent = t("used");
     }
@@ -1042,8 +1313,13 @@
     var offIn = document.querySelector("[data-power='off']");
     if (offIn) offIn.setAttribute("aria-label", t("offAria"));
     var screenHint = document.querySelector("[data-role='screen-hint']");
-    if (screenHint) screenHint.textContent = t("hintScreen");
-    document.querySelectorAll(".upload-tip").forEach(function (el) { el.textContent = t("uploadOnly"); });
+    if (screenHint) screenHint.textContent = AUTO[view]
+      ? (lang === "zh" ? "下方日期是重置日。时钟和虚线表示数据已过期。" : "The date shows when your quota resets. A clock and dashed bar mark stale data.")
+      : t("hintScreen");
+    var voiceHint = document.querySelector("[data-role='voice-hint']");
+    if (voiceHint) voiceHint.textContent = lang === "zh"
+      ? "此处为本机预览。实机实时波形需要新版固件，原厂固件保留原动画。"
+      : "Desktop preview only. A live waveform on the keyboard requires updated firmware.";
     document.querySelectorAll("[data-act='upload']").forEach(function (el) { el.textContent = t("upload"); });
     document.querySelectorAll("[data-code]").forEach(function (el) {
       var name = codeName(Number(el.dataset.code));
@@ -1072,11 +1348,15 @@
     document.querySelectorAll("[data-slide='speed'] span").forEach(function (el) { el.textContent = t("time"); });
     document.querySelectorAll("[data-other='light']").forEach(function (el) { el.textContent = t("tabOtherLight"); });
     document.querySelectorAll("[data-other='screen']").forEach(function (el) { el.textContent = t("tabOtherScreen"); });
+    var heading = document.querySelector(".panel-title");
+    if (heading && editTab === "other") heading.textContent = lang === "zh" ? "设备设置" : "Device";
     if (statusKey) setStatus(statusKey);
     else {
       var hint = document.getElementById("statusHint");
       if (hint) hint.textContent = t("homeHint");
     }
+    document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+    document.querySelectorAll(".sheet-close").forEach(function (b) { b.setAttribute("aria-label", lang === "zh" ? "关闭" : "Close"); });
     document.body.classList.toggle("lang-en", lang === "en");
     var reset = document.querySelector(".reset-btn");
     if (reset) reset.setAttribute("aria-label", lang === "en" ? "Reset" : "恢复出厂设置");
@@ -1096,6 +1376,7 @@
     });
   }
   function paintKeys() {
+    paintDrafts();
     paintSelectValues();
     var page = pageEl();
     if (!page || editTab === "light" || editTab === "screen" || editTab === "other") return;
@@ -1140,12 +1421,14 @@
       }
       var node = document.createElement("div");
       node.className = "macro-node";
-      var b = document.createElement("span");
+      var b = document.createElement("button");
+      b.type = "button";
       b.className = "keycap" + (i === macroPick ? " on" : "");
       b.dataset.act = "pick";
       b.dataset.step = String(i);
       var name = s.code ? keyLabel(s.mod, s.code) : t("unset");
       b.textContent = t("stepN", { n: i + 1, name: name });
+      b.title = b.textContent;
       node.appendChild(b);
       row.appendChild(node);
       if (i < steps.length - 1 && i % 3 !== 2) {
@@ -1161,6 +1444,8 @@
         row.appendChild(bridge);
       }
     });
+    var selected = box.querySelector(".keycap.on");
+    if (selected) box.scrollTop = selected.parentNode.parentNode.offsetTop;
     var cur = steps[macroPick];
     if (slotBtn) {
       var curName = cur && cur.code ? keyLabel(cur.mod, cur.code) : t("unset");
@@ -1260,7 +1545,7 @@
     }
     saveKeymap();
     paintKeys();
-    pushKeys(view);
+    setStatus(changedSlots(view).length ? "draftHint" : "restored");
   }
   function writeLeaf(patch) {
     var meta = currentMeta();
@@ -1268,7 +1553,7 @@
     Object.assign(activeLeaf(meta), patch);
     saveLights();
     paintLight();
-    scheduleLightPush();
+    setStatus("lightSaved");
   }
   function readTab() {
     var on = 0;
@@ -1292,7 +1577,7 @@
         if (steps[macroPick]) steps[macroPick].mod = keyMod & 15;
         syncFirst(keySlot);
         saveKeymap();
-        pushKeys(view);
+        setStatus("draftHint");
       }
       paintKeys();
       return;
@@ -1303,6 +1588,10 @@
       return;
     }
     var act = e.target.closest("[data-act]");
+    if (act && act.dataset.act === "sendImage") {
+      uploadScreen(view);
+      return;
+    }
     if (act && act.dataset.act === "upload") {
       pickImage();
       return;
@@ -1316,7 +1605,7 @@
       currentMeta().mode = mode.dataset.mode;
       saveLights();
       paintLight();
-      scheduleLightPush();
+      setStatus("lightSaved");
       return;
     }
     var ev = e.target.closest("[data-event]");
@@ -1324,7 +1613,7 @@
       currentMeta().event = ev.dataset.event;
       saveLights();
       paintLight();
-      scheduleLightPush();
+      setStatus("lightSaved");
       return;
     }
     var fx = e.target.closest("[data-fx]");
@@ -1360,7 +1649,6 @@
       steps.splice(macroPick, 1);
       if (macroPick >= steps.length) macroPick = steps.length - 1;
       syncFirst(keySlot);
-      pushKeys(view);
     } else if (act === "pick") {
       var i = Number(el && el.dataset.step);
       if (i >= 0 && i < steps.length) {
@@ -1371,7 +1659,10 @@
       assignKey(0, 0);
       return;
     }
-    saveKeymap();
+    if (act !== "pick") {
+      saveKeymap();
+      setStatus("draftHint");
+    }
     paintKeys();
   }
   function onSlide(bar, clientX) {
@@ -1384,20 +1675,46 @@
   }
   function applyUsage(usage) {
     if (!usage) return;
-    var got = false;
+    var fresh = [];
     TASK_LAYERS.forEach(function (name) {
       var row = usage[name];
       if (!row) return;
-      if (typeof row.tokens === "number") {
-        readings[name] = { tokens: row.tokens, reset: row.reset };
-        got = true;
+      if (row.at && readings[name] && row.at < readings[name].at) {
+        row = { error: "older sample" };
+      }
+      if (Number.isFinite(row.tokens) && row.tokens >= 0 && row.tokens <= 100) {
+        var periods = Array.isArray(row.periods) ? row.periods.filter(function (p) {
+          return p && Number.isFinite(p.tokens) && p.tokens >= 0 && p.tokens <= 100;
+        }).map(function (p) {
+          return { tokens: Math.round(p.tokens), reset: p.reset, seconds: p.seconds };
+        }) : [];
+        readings[name] = { tokens: Math.round(row.tokens), reset: row.reset, at: row.at || Date.now(),
+          source: row.source || "online", seconds: row.seconds, periods: periods };
+        delete usageErrors[name];
+        syncState[name] = "wait";
+        fresh.push(name);
+      } else {
+        if (readings[name]) readings[name] = Object.assign({}, readings[name], { invalid: true });
+        queuedRows.delete(name);
+        var reason = String(row.error || "");
+        usageErrors[name] = /没找到/.test(reason) ? "missing" : /登录/.test(reason) ? "login" : "failed";
+        syncState[name] = readings[name] ? "stale" : usageErrors[name];
       }
     });
-    if (got) {
-      localStorage.setItem("aikbd-usage", JSON.stringify(readings));
-      setSlot("usage", true);
-      pushUsageNow();
+    try { localStorage.setItem("aikbd-usage", JSON.stringify(readings)); } catch (err) {}
+    if (fresh.length) {
+      pushUsageNow(fresh);
     }
+    if (usage[view]) paintScreen();
+    paintSync();
+  }
+  function paintTask() {
+    var el = document.getElementById("taskStatus");
+    if (!el) return;
+    var phase = phaseEvent(view);
+    el.hidden = !AUTO[view] || phase === "idle";
+    el.dataset.task = phase;
+    el.textContent = t(phase === "busy" ? "evBusy" : "evDone");
   }
   function applyTask(task) {
     if (!task) return;
@@ -1405,8 +1722,9 @@
       var v = task[name] | 0;
       taskPhase[name] = (v === 1 || v === 2) ? v : 0;
     });
+    paintTask();
     TASK_LAYERS.forEach(function (name) {
-      if (lights[name] && lights[name].mode === "event") pushLight(name);
+      if (!resetBusy && linked() && applyingLight !== name && eventLights[name]) pushLight(name, eventLights[name]);
     });
   }
   function fillAsk(mode) {
@@ -1422,75 +1740,17 @@
     askYes.textContent = t("yes");
     askNo.textContent = confirm ? t("no") : t("ok");
   }
-  var versionInfo = null;
   function paintVersionDialog() {
-    var current = document.getElementById("verCurrent");
-    var next = document.getElementById("verNext");
-    var note = document.getElementById("verNote");
-    var yes = document.getElementById("verYes");
-    var no = document.getElementById("verNo");
-    if (!current || !next || !note || !yes || !no) return;
-    var info = versionInfo || {};
-    current.textContent = t("verCurrent") + (info.current || "—");
-    next.textContent = t("verNext") + (info.next || t("verNone"));
-    note.textContent = info.message || "";
-    note.hidden = !info.message;
-    yes.textContent = t("verUpgrade");
-    no.textContent = t("verCancel");
-    yes.disabled = !info.next || !!info.busy;
-    no.disabled = !!info.busy;
-  }
-  function showVersionDialog(info) {
-    versionInfo = info || {};
-    var box = document.getElementById("verAsk");
-    if (!box) return;
-    paintVersionDialog();
-    box.hidden = false;
-  }
-  async function checkClientVersion() {
     var shown = document.getElementById("appVer");
-    var local = shown ? shown.textContent : "";
-    if (!window.kb3c || typeof window.kb3c.version !== "function") {
-      showVersionDialog({ current: local });
-      return;
-    }
-    try {
-      local = await window.kb3c.version() || local;
-      if (shown && local) shown.textContent = String(local);
-    } catch (err) {}
-    showVersionDialog({ current: local, message: t("verChecking") });
-    if (typeof window.kb3c.versionCheck !== "function") {
-      showVersionDialog({ current: local });
-      return;
-    }
-    try {
-      var info = await window.kb3c.versionCheck();
-      showVersionDialog({
-        current: (info && info.current) || local,
-        next: info && info.next
-      });
-      if (shown && info && info.current) shown.textContent = String(info.current);
-    } catch (error) {
-      showVersionDialog({ current: local });
-    }
+    document.getElementById("verCurrent").textContent = t("verCurrent") + shown.textContent;
+    document.getElementById("verNext").textContent = lang === "zh"
+      ? "独立测试版，设置与原厂客户端分开保存。原厂蓝牙连接下，剩余额度仅在电脑端显示。"
+      : "Standalone preview with separate settings. With factory firmware, Bluetooth usage is shown only on this computer.";
+    document.getElementById("verNo").textContent = t("verCancel");
   }
-  async function applyClientVersion() {
-    if (!window.kb3c || typeof window.kb3c.versionApply !== "function" || !versionInfo || !versionInfo.next) return;
-    versionInfo.busy = true;
-    versionInfo.message = t("verDownloading");
+  function checkClientVersion() {
     paintVersionDialog();
-    try {
-      var result = await window.kb3c.versionApply();
-      if (!result || !result.ok) {
-        versionInfo.busy = false;
-        versionInfo.message = (result && result.message) || t("verFail");
-        paintVersionDialog();
-      }
-    } catch (error) {
-      versionInfo.busy = false;
-      versionInfo.message = t("verFail") + (error && error.message ? error.message : "");
-      paintVersionDialog();
-    }
+    document.getElementById("verAsk").hidden = false;
   }
   function openSite() {
     var url = lang === "en" ? "https://doiokb.com/index.php?lang=en" : "https://doiokb.com/";
@@ -1542,10 +1802,19 @@
     try { localStorage.setItem("aikbd-screen", JSON.stringify(screens)); } catch (err) {}
     paintScreen();
     setStatus(hidDev && hidDev.opened ? "imageSaved" : "imageLocal");
-    if (hidDev && hidDev.opened) sendScreen(view);
+    paintDrafts();
+  }
+  async function uploadScreen(name) {
+    if (imageBusy || resetBusy || !screens[name] || !hidDev || !hidDev.opened) return;
+    imageBusy = true;
+    paintDrafts();
+    try { await sendScreen(name); }
+    catch { setStatus("imageFail"); }
+    finally { imageBusy = false; paintDrafts(); }
   }
   async function sendScreen(name) {
     if (AUTO[name] || !screens[name] || !hidDev || !hidDev.opened) return false;
+    var epoch = connectionId;
     var raw = await new Promise(function (resolve, reject) {
       var img = new Image();
       img.onload = function () {
@@ -1581,6 +1850,7 @@
       pkt[6] = layer & 255;
       pkt[7] = xorRange(pkt, 7);
       pkt.set(raw.subarray(off, off + n), 8);
+      if (epoch !== connectionId) throw new Error("image-interrupted");
       var sent = await sendPkt(pkt, 1500);
       if (!sent) {
         setStatus("imageFail");
@@ -1596,6 +1866,12 @@
     onSlot: function (slot, e) {
       var choice = e.target.closest && e.target.closest("[data-choice]");
       var kind = slot.dataset.kind;
+      if (kind === "glass") {
+        var solid = document.body.classList.toggle("solid");
+        slot.setAttribute("aria-pressed", String(!solid));
+        localStorage.setItem("kb3c-material", solid ? "solid" : "glass");
+        return true;
+      }
       if (kind === "boot" || kind === "lang") {
         if (!slot.classList.contains("is-on")) {
           setSlot(kind, true);
@@ -1610,8 +1886,8 @@
       if (kind === "link") {
         if (linked()) disconnect();
         else {
-          setStatus("finding");
-          connectKnown();
+          document.getElementById("enhancedBle").checked = false;
+          document.getElementById("connectionSheet").showModal();
         }
         return true;
       }
@@ -1647,13 +1923,21 @@
     onLayer: function (name) {
       if (UI_LAYERS.indexOf(name) < 0) return;
       view = name;
+      macroPick = 0;
       if (keySlot && keymap[view] && keymap[view][keySlot]) keyMod = keymap[view][keySlot].mod & 15;
-      if (started) paint();
+      if (started) {
+        if (editTab === "other") setStatus("deviceHint");
+        else if (changedSlots(view).length) setStatus("draftHint");
+        else setStatus(SLOT_STATUS[keySlot] || "homeHint");
+        paint();
+      }
     },
     onTab: function () {
       readTab();
       if (editTab === "single") keyMod = 0;
       if (editTab === "macro") macroPick = 0;
+      if (editTab === "other") setStatus("deviceHint");
+      else if (keySlot) showSlotStatus(keySlot);
       if (started) paint();
     },
     onFactoryYes: async function () {
@@ -1662,20 +1946,29 @@
         fillAsk("need");
         return;
       }
-      var ok = await sendPkt(packFactory());
+      if (keyReadBusy || keyWriteBusy || imageBusy || resetBusy || powerBusy || applyingLight) return;
+      resetBusy = true;
+      var epoch = connectionId;
+      var ok = await sendPkt(packFactory()).catch(function () { return false; });
+      resetBusy = false;
+      if (epoch !== connectionId) return;
       if (!ok) {
         fillAsk("fail");
         return;
       }
       UI_LAYERS.forEach(function (name) {
         keymap[name] = blankKeys();
+        baseKeys[name] = blankKeys();
         lights[name] = blankLight();
       });
       saveKeymap();
       saveLights();
+      eventLights = {};
+      localStorage.removeItem("kb3c-applied-events");
       screens = {};
       try { localStorage.setItem("aikbd-screen", "{}"); } catch (err) {}
-      localStorage.setItem("aikbd-power", JSON.stringify({ sleep: 0, off: 0 }));
+      document.querySelectorAll("[data-power]").forEach(function (el) { delete el.dataset.edited; });
+      localStorage.removeItem("aikbd-power");
       keySlot = "";
       keyMod = 0;
       macroPick = 0;
@@ -1684,24 +1977,37 @@
       fillAsk("confirm");
       if (window.sheetSpin) window.sheetSpin(0);
       paint();
-      /* 键盘要等下一轮询才恢复出厂。马上写会被它盖成固件里的 2 和 3。等它做完再写回车和退格。 */
-      await new Promise(function (resolve) { setTimeout(resolve, 500); });
-      for (var fi = 0; fi < UI_LAYERS.length; fi++) await pushKeys(UI_LAYERS[fi]);
-      paint();
+      if (hidDev && hidDev.opened) {
+        await new Promise(function (resolve) { setTimeout(resolve, 500); });
+        if (epoch !== connectionId || !await pullAllKeys()) return;
+      }
       setStatus("factoryDone");
     },
     start: function () {
       if (started) return;
       started = true;
+      document.getElementById("applyKeys").addEventListener("click", function () { pushKeys(view); });
+      document.getElementById("restoreKeys").addEventListener("click", restoreLayer);
+      document.getElementById("sendLight").addEventListener("click", function () { commitLight(view); });
+      document.getElementById("showUsage").addEventListener("click", function () {
+        document.getElementById("usageSheet").showModal();
+        paintUsageDetails();
+      });
+      document.getElementById("refreshDetails").addEventListener("click", function () { slotBtn("usage").click(); });
+      var connectionSheet = document.getElementById("connectionSheet");
+      connectionSheet.querySelectorAll("[data-connect]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          connectionSheet.close();
+          connectKnown(btn.dataset.connect, document.getElementById("enhancedBle").checked);
+        });
+      });
       var home = document.querySelector(".home-btn");
       if (home) home.addEventListener("click", openSite);
       var verBtn = document.getElementById("appVer");
       if (verBtn) verBtn.addEventListener("click", function () { checkClientVersion(); });
       var verNo = document.getElementById("verNo");
-      var verYes = document.getElementById("verYes");
       var verAsk = document.getElementById("verAsk");
       if (verNo && verAsk) verNo.addEventListener("click", function () { verAsk.hidden = true; });
-      if (verYes) verYes.addEventListener("click", function () { applyClientVersion(); });
       readTab();
       var stage = document.getElementById("stage");
       if (stage && stage.dataset.layer) view = stage.dataset.layer;
@@ -1715,14 +2021,12 @@
             var steps = macroSteps(keySlot);
             var step = steps[macroPick];
             if (!step) return;
-            var n = Number(delay.value) || 100;
-            if (n < 10) n = 10;
-            if (n > 2500) n = 2500;
+            var n = normalizeDelay(delay.value);
             step.delay = n;
             delay.value = String(n);
             saveKeymap();
             paintKeys();
-            pushKeys(view);
+            setStatus("draftHint");
             return;
           }
           var rgb = e.target.closest && e.target.closest("[data-ch]");
@@ -1734,8 +2038,13 @@
             writeLeaf(patch);
             return;
           }
-          if (e.target.closest && e.target.closest("[data-power]")) commitPower();
         });
+        pages.addEventListener("input", function (e) {
+          if (!e.target.matches("[data-power]")) return;
+          e.target.dataset.edited = "1";
+          paintPowerButton();
+        });
+        pages.querySelector(".power-apply").addEventListener("click", commitPower);
         pages.addEventListener("pointerdown", function (e) {
           var bar = e.target.closest && e.target.closest(".bar");
           if (!bar) return;
@@ -1766,7 +2075,9 @@
         if (file) onImageFile(file);
       });
       document.addEventListener("keydown", function (ev) {
-        if (!keySlot) return;
+        if (ev.repeat || ev.isComposing || !keySlot || editTab === "other" || ev.key === "Tab" ||
+            document.querySelector("dialog[open], .ask:not([hidden])")) return;
+        if (ev.target.closest("button") && (ev.key === "Enter" || ev.key === " ")) return;
         var tag = ev.target && ev.target.tagName;
         if (tag === "INPUT" || tag === "TEXTAREA") return;
         var code = 0;
@@ -1797,15 +2108,24 @@
         navigator.hid.addEventListener("disconnect", function (ev) {
           if (ev.device === hidDev) {
             hidDev = null;
-            markLink(false);
-            setStatus("unplugged");
+            syncLinkChanged();
+            sentLightSig = {};
+            markLink(!!bleChar);
+            setStatus(bleChar ? "linkedMsg" : "unplugged");
+            if (bleChar) pushUsageNow();
           }
         });
       }
       if (window.kb3c) {
         if (window.kb3c.onUsage) window.kb3c.onUsage(applyUsage);
         if (window.kb3c.onTask) window.kb3c.onTask(applyTask);
-        if (window.kb3c.onHidAdded) window.kb3c.onHidAdded(function () { if (!hidDev) connectKnown(); });
+        if (window.kb3c.onUsageBusy) window.kb3c.onUsageBusy(function (busy) {
+          usageBusy = busy;
+          setSlot("usage", busy);
+          paintSync();
+          slotBtn("usage").disabled = busy;
+          if (!busy && statusKey === "reading") setStatus(editTab === "other" ? "deviceHint" : "homeHint");
+        });
         if (window.kb3c.version) {
           window.kb3c.version().then(function (ver) {
             var el = document.getElementById("appVer");
@@ -1821,12 +2141,14 @@
           }).catch(function () {});
         }
       }
-      watchLcdBluetooth();
+      setInterval(function () {
+        paintSync();
+        if (AUTO[view] && readings[view] && !isRecent(readings[view])) paintScreen();
+      }, 15000);
+      var solid = localStorage.getItem("kb3c-material") === "solid";
+      document.body.classList.toggle("solid", solid);
+      slotBtn("glass").setAttribute("aria-pressed", String(!solid));
       paint();
-      if (window.kb3c) {
-        setStatus("finding");
-        connectKnown();
-      }
     }
   };
 })();

@@ -4,9 +4,6 @@ const https = require("https");
 const osHomedir = require("os");
 const { execFileSync } = require("child_process");
 
-const CURSOR_CLIENT = "KbZUR41cY7W6zRSdpSUJ7I7mLYBKOCmB";
-const CODEX_CLIENT = "app_EMoamEEZ73f0CkXaXp7hrann";
-
 function pad2(n) {
   return (n < 10 ? "0" : "") + n;
 }
@@ -29,15 +26,6 @@ function readJson(file) {
     return JSON.parse(text);
   } catch (err) {
     return null;
-  }
-}
-
-function writeJson(file, data) {
-  try {
-    fs.writeFileSync(file, JSON.stringify(data, null, 2));
-    return true;
-  } catch (err) {
-    return false;
   }
 }
 
@@ -89,7 +77,7 @@ function browserRequest(url, opts) {
     const req = net.request({
       url,
       method: opts.method || "GET",
-      redirect: "follow"
+      redirect: "error"
     });
     const headers = opts.headers || {};
     Object.keys(headers).forEach((key) => {
@@ -122,7 +110,25 @@ function browserRequest(url, opts) {
   });
 }
 
+const { parentPort, workerData } = require("worker_threads");
+const pending = new Map();
+let requestId = 0;
+if (parentPort && workerData === "usage") {
+  parentPort.on("message", (msg) => {
+    if (!msg || !pending.has(msg.id)) return;
+    pending.get(msg.id)(msg.result);
+    pending.delete(msg.id);
+  });
+}
+
 function request(url, opts) {
+  if (parentPort && workerData === "usage") {
+    return new Promise((resolve) => {
+      const id = ++requestId;
+      pending.set(id, resolve);
+      parentPort.postMessage({ http: { id, url, opts } });
+    });
+  }
   if (process.versions && process.versions.electron) return browserRequest(url, opts || {});
   return nodeRequest(url, opts || {});
 }
@@ -148,18 +154,6 @@ function jwtClaim(token, pathKeys) {
   } catch (err) {
     return "";
   }
-}
-
-function textAfterKey(buf, key) {
-  const at = buf.indexOf(Buffer.from(key));
-  if (at < 0) return "";
-  let i = at + key.length;
-  const limit = Math.min(buf.length, i + 80);
-  while (i < limit && (buf[i] < 0x21 || buf[i] > 0x7e)) i++;
-  let end = i;
-  const cap = Math.min(buf.length, i + 4000);
-  while (end < cap && buf[end] >= 0x21 && buf[end] <= 0x7e) end++;
-  return buf.subarray(i, end).toString("utf8");
 }
 
 function home() {
@@ -209,102 +203,21 @@ function sqliteItemValueViaCli(dbPath, key) {
   const opts = {
     encoding: "utf8",
     maxBuffer: 4 * 1024 * 1024,
-    timeout: 20000,
+    timeout: 3000,
     windowsHide: true
   };
   try {
     return normalizeSqliteOut(execFileSync(bin, ["-readonly", dbPath, sql], opts));
-  } catch (err) {
-    try {
-      return normalizeSqliteOut(execFileSync(bin, [dbPath, sql], opts));
-    } catch (err2) {
-      return "";
-    }
-  }
-}
-
-function sqliteItemValueViaPython(dbPath, key) {
-  const py = process.platform === "win32" ? "python" : "python3";
-  const script =
-    "import sqlite3,sys\n" +
-    "con=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro',uri=True)\n" +
-    "row=con.execute('SELECT value FROM ItemTable WHERE key=?',(sys.argv[2],)).fetchone()\n" +
-    "sys.stdout.write(row[0] if row and row[0] is not None else '')\n";
-  try {
-    return normalizeSqliteOut(execFileSync(py, ["-c", script, dbPath, key], {
-      encoding: "utf8",
-      maxBuffer: 4 * 1024 * 1024,
-      timeout: 20000,
-      windowsHide: true
-    }));
-  } catch (err) {
-    if (process.platform === "win32") {
-      try {
-        return normalizeSqliteOut(execFileSync("py", ["-3", "-c", script, dbPath, key], {
-          encoding: "utf8",
-          maxBuffer: 4 * 1024 * 1024,
-          timeout: 20000,
-          windowsHide: true
-        }));
-      } catch (err2) {
-        return "";
-      }
-    }
+  } catch {
     return "";
   }
 }
 
-function sqliteItemValue(dbPath, key) {
-  return sqliteItemValueViaCli(dbPath, key) || sqliteItemValueViaPython(dbPath, key);
-}
-
-/* 旧逻辑：整文件扫描。仅小库回退，大库（数 GB）会失败/假「未登录」 */
-function cursorTokenFromScan(dbPath) {
-  let st;
-  try {
-    st = fs.statSync(dbPath);
-  } catch (err) {
-    return { access: "", refresh: "" };
-  }
-  if (!st || st.size > 80 * 1024 * 1024) {
-    return { access: "", refresh: "" };
-  }
-  let buf;
-  try {
-    buf = fs.readFileSync(dbPath);
-  } catch (err) {
-    return { access: "", refresh: "" };
-  }
-  return {
-    access: textAfterKey(buf, "cursorAuth/accessToken"),
-    refresh: textAfterKey(buf, "cursorAuth/refreshToken")
-  };
-}
-
-async function cursorToken(dbPath) {
-  let access = sqliteItemValue(dbPath, "cursorAuth/accessToken");
-  let refresh = sqliteItemValue(dbPath, "cursorAuth/refreshToken");
-  if (!access && !refresh) {
-    const scanned = cursorTokenFromScan(dbPath);
-    access = scanned.access;
-    refresh = scanned.refresh;
-  }
+// The desktop programs own their login sessions. Never replace or rotate their credentials.
+function cursorToken(dbPath) {
+  const access = sqliteItemValueViaCli(dbPath, "cursorAuth/accessToken");
   const exp = jwtExp(access);
-  const stale = !access || (exp && exp * 1000 < Date.now() + 60000);
-  if (stale && refresh && refresh.length > 20) {
-    const body = JSON.stringify({
-      grant_type: "refresh_token",
-      client_id: CURSOR_CLIENT,
-      refresh_token: refresh
-    });
-    const res = await request("https://api2.cursor.sh/oauth/token", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(body) },
-      body
-    });
-    if (res.json && res.json.access_token && !res.json.shouldLogout) access = res.json.access_token;
-  }
-  return access && access.startsWith("eyJ") ? access : "";
+  return access.startsWith("eyJ") && (!exp || exp * 1000 > Date.now()) ? access : "";
 }
 
 async function readCursor() {
@@ -313,7 +226,7 @@ async function readCursor() {
   if (!sqliteBin() && process.platform === "win32") {
     return { error: "缺少 sqlite3，无法读取 Cursor 登录" };
   }
-  const token = await cursorToken(db);
+  const token = cursorToken(db);
   if (!token) return { error: "Cursor 未登录" };
   const res = await request("https://api2.cursor.sh/aiserver.v1.DashboardService/GetCurrentPeriodUsage", {
     method: "POST",
@@ -331,13 +244,13 @@ async function readCursor() {
     return { error: "Cursor 用量没读到" };
   }
   let used = plan.totalPercentUsed;
-  if (typeof used !== "number" && plan.limit) {
-    used = ((plan.limit - (plan.remaining || 0)) / plan.limit) * 100;
+  if (typeof used !== "number" && plan.limit > 0 && Number.isFinite(plan.remaining)) {
+    used = ((plan.limit - plan.remaining) / plan.limit) * 100;
   }
   const tokens = remain(used);
-  const reset = ymd(Number(res.json.billingCycleEnd));
+  const reset = res.json.billingCycleEnd ? ymd(Number(res.json.billingCycleEnd)) : null;
   if (tokens === null || !reset) return { error: "Cursor 用量没读到" };
-  return { tokens, reset };
+  return { tokens, reset, source: "online" };
 }
 
 function claudeDesktopDirs() {
@@ -419,7 +332,7 @@ function readClaudeDesktopHistory() {
     if (used === null) return;
     /* 样本超过 2 小时视为过期 */
     if (at && Date.now() - at > 2 * 3600 * 1000) return;
-    if (!best || used > best.used) best = { used, which, at: at || Date.now(), file };
+    if (at > 0 && (!best || at > best.at)) best = { used, which, at };
   });
   if (!best) {
     return signedIn
@@ -427,15 +340,9 @@ function readClaudeDesktopHistory() {
       : null;
   }
   const tokens = remain(best.used);
-  /* 历史文件不含 resets_at：按当前卡口窗口估一个重置日 */
-  const ms = best.which === "fh" ? 5 * 3600 * 1000 : 7 * 24 * 3600 * 1000;
-  const reset = ymd(Date.now() + ms);
-  if (tokens === null || !reset) {
-    return signedIn
-      ? { error: "Claude 桌面已登录，用量样本无效" }
-      : null;
-  }
-  return { tokens, reset };
+  // History contains no reset timestamp. Leave it unknown, including on USB.
+  const seconds = best.which === "fh" ? 18000 : 604800;
+  return tokens === null ? null : { tokens, at: best.at, seconds, source: "local" };
 }
 
 async function readClaudeFromCliCredentials() {
@@ -459,7 +366,11 @@ async function readClaudeFromCliCredentials() {
   const tokens = remain(best.utilization);
   const reset = ymd(Date.parse(best.resets_at));
   if (tokens === null || !reset) return { error: "Claude 用量没读到" };
-  return { tokens, reset };
+  const periods = windows.map(w => ({
+    tokens: remain(w.utilization), seconds: w === res.json.five_hour ? 18000 : 604800,
+    reset: ymd(Date.parse(w.resets_at))
+  })).filter(w => w.tokens !== null);
+  return { tokens, reset, periods, source: "online", seconds: best === res.json.five_hour ? 18000 : 604800 };
 }
 
 async function readClaude() {
@@ -497,44 +408,9 @@ function loadCodexAuth() {
     if (!data) continue;
     const tokens = data.tokens || data;
     const access = tokens.access_token || data.access_token;
-    if (access) return { file, data, tokens, access };
+    if (access) return { tokens, access };
   }
   return null;
-}
-
-async function refreshCodex(auth) {
-  const refresh = auth.tokens.refresh_token || auth.data.refresh_token;
-  if (!refresh) return auth.access;
-  const exp = jwtExp(auth.access);
-  const last = Date.parse(auth.data.last_refresh || "") || 0;
-  const staleJwt = !exp || exp * 1000 < Date.now() + 120000;
-  const staleAge = !last || Date.now() - last > 7 * 24 * 3600 * 1000;
-  if (!staleJwt && !staleAge) return auth.access;
-
-  const body = new URLSearchParams({
-    client_id: CODEX_CLIENT,
-    grant_type: "refresh_token",
-    refresh_token: refresh,
-    scope: "openid profile email"
-  }).toString();
-  const res = await request("https://auth.openai.com/oauth/token", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-      "Content-Length": Buffer.byteLength(body)
-    },
-    body
-  });
-  if (!res.json || !res.json.access_token) return auth.access;
-
-  const next = JSON.parse(JSON.stringify(auth.data));
-  if (!next.tokens) next.tokens = {};
-  next.tokens.access_token = res.json.access_token;
-  if (res.json.refresh_token) next.tokens.refresh_token = res.json.refresh_token;
-  if (res.json.id_token) next.tokens.id_token = res.json.id_token;
-  next.last_refresh = new Date().toISOString();
-  writeJson(auth.file, next);
-  return res.json.access_token;
 }
 
 function asNum(v) {
@@ -546,7 +422,7 @@ function asNum(v) {
 function windowFrom(obj) {
   if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
   const used = asNum(obj.used_percent != null ? obj.used_percent : obj.usedPercent);
-  if (used === null) return null;
+  if (used === null || used < 0) return null;
   let seconds = asNum(obj.limit_window_seconds != null ? obj.limit_window_seconds : obj.limitWindowSeconds) || 0;
   const minutes = asNum(obj.window_minutes != null ? obj.window_minutes : (obj.windowDurationMins != null ? obj.windowDurationMins : obj.window_duration_mins)) || 0;
   if (!seconds && minutes) seconds = minutes * 60;
@@ -583,14 +459,14 @@ function pickCodexWindow(root) {
   return pool[0];
 }
 
-function usageFromWindow(best) {
+function usageFromWindow(best, at = Date.now()) {
   if (!best) return null;
   const left = remain(best.used);
   let resetMs = (best.resetAt || 0) * 1000;
-  if (!resetMs && best.after) resetMs = Date.now() + best.after * 1000;
-  const reset = ymd(resetMs);
-  if (left === null || !reset) return null;
-  return { tokens: left, reset };
+  if (!resetMs && best.after > 0) resetMs = at + best.after * 1000;
+  const reset = resetMs > 0 ? ymd(resetMs) : null;
+  if (left === null) return null;
+  return { tokens: left, reset, seconds: best.seconds };
 }
 
 function tailText(file, bytes) {
@@ -612,85 +488,47 @@ function tailText(file, bytes) {
   }
 }
 
-function newestFiles(dir, pred, max) {
-  const found = [];
-  function walk(current, depth) {
-    if (depth > 6 || found.length > 400) return;
-    let names;
-    try { names = fs.readdirSync(current); } catch (err) { return; }
-    names.forEach((name) => {
-      const full = path.join(current, name);
-      let st;
-      try { st = fs.statSync(full); } catch (err) { return; }
-      if (st.isDirectory()) walk(full, depth + 1);
-      else if (pred(name, st)) found.push({ full, mtime: st.mtimeMs });
-    });
+// Only parse actual quota events. Arbitrary text (including prompts and tool output)
+// may contain percentages or copied API payloads, but is never a quota sample.
+function codexUsage(root, at = Date.now()) {
+  const best = usageFromWindow(pickCodexWindow(root), at);
+  if (!best) return null;
+  const windows = [];
+  collectWindows(root, windows, 0);
+  const periods = new Map();
+  for (const w of windows) {
+    const row = usageFromWindow(w, at);
+    if (row && row.seconds && !periods.has(row.seconds)) periods.set(row.seconds, row);
   }
-  if (dir && fs.existsSync(dir)) walk(dir, 0);
-  found.sort((a, b) => b.mtime - a.mtime);
-  return found.slice(0, max);
+  return { ...best, at, periods: [...periods.values()].sort((a, b) => a.seconds - b.seconds) };
 }
 
-function codexDataRoots() {
-  const h = home();
-  const local = process.env.LOCALAPPDATA || path.join(h, "AppData", "Local");
-  const roots = [process.env.CODEX_HOME || path.join(h, ".codex")];
-  const pkg = path.join(local, "Packages");
-  try {
-    fs.readdirSync(pkg).forEach((name) => {
-      if (!name.startsWith("OpenAI.Codex")) return;
-      roots.push(path.join(pkg, name, "LocalCache", "Local", "Codex", "Logs"));
-      roots.push(path.join(pkg, name, "LocalCache", "Roaming", "Codex"));
-    });
-  } catch (err) {}
-  roots.push(path.join(local, "OpenAI", "Codex"));
-  roots.push(path.join(h, "Library", "Application Support", "Codex"));
-  roots.push(path.join(h, "Library", "Application Support", "OpenAI", "Codex"));
-  roots.push(path.join(h, "Library", "Logs", "com.openai.codex"));
-  return roots;
+function parseCodexSamples(text) {
+  const rows = text.split("\n");
+  for (let ix = rows.length - 1; ix >= 0; ix--) {
+    if (!rows[ix].includes('"rate_limits"')) continue;
+    let event;
+    try { event = JSON.parse(rows[ix]); } catch { continue; }
+    const data = event?.payload;
+    if (event?.type !== "event_msg" || data?.type !== "token_count" || !data.rate_limits) continue;
+    const at = Date.parse(event.timestamp);
+    if (!Number.isFinite(at) || at > Date.now() + 1000) continue;
+    const limits = data.rate_limits;
+    const quota = codexUsage([limits.primary, limits.secondary], at);
+    if (quota) return { ...quota, source: "local" };
+  }
+  return null;
 }
 
 function readCodexLocal() {
-  const files = [];
-  codexDataRoots().forEach((root) => {
-    newestFiles(root, (name, st) => {
-    if (st.size > 40 * 1024 * 1024) return false;
-      return name.endsWith(".jsonl") || name.endsWith(".json") || name.endsWith(".log") || name.endsWith(".sqlite") || name.endsWith(".db");
-    }, 8).forEach((file) => files.push(file));
-  });
-  files.sort((a, b) => b.mtime - a.mtime);
-  for (const file of files.slice(0, 16)) {
-    const text = tailText(file.full, 256 * 1024);
-    const atPct = text.lastIndexOf("used_percent");
-    const atCamel = text.lastIndexOf("usedPercent");
-    const at = Math.max(atPct, atCamel);
-    if (at < 0) continue;
-    const slice = text.slice(Math.max(0, at - 800), Math.min(text.length, at + 1200));
-    const chunks = [];
-    let start = 0;
-    while ((start = slice.indexOf("{", start)) >= 0) {
-      let depth = 0;
-      let end = start;
-      for (; end < slice.length; end++) {
-        if (slice[end] === "{") depth++;
-        else if (slice[end] === "}") {
-          depth--;
-          if (depth === 0) {
-            end++;
-            break;
-          }
-        }
-      }
-      if (depth !== 0) break;
-      try { chunks.push(JSON.parse(slice.slice(start, end))); } catch (err) {}
-      start = end;
-    }
-    for (let i = chunks.length - 1; i >= 0; i--) {
-      const parsed = usageFromWindow(pickCodexWindow(chunks[i]));
-      if (parsed) return parsed;
-    }
+  const { recentCodexSessions } = require("./task");
+  let latest = null;
+  for (const file of recentCodexSessions().slice(0, 8)) {
+    if (latest && file.mtime < latest.at) break;
+    const sample = parseCodexSamples(tailText(file.full, 1024 * 1024));
+    if (sample && (!latest || latest.at < sample.at)) latest = sample;
   }
-  return null;
+  return latest;
 }
 
 async function fetchCodexUsage(access, account) {
@@ -710,23 +548,20 @@ async function fetchCodexUsage(access, account) {
 }
 
 async function readCodex() {
-  const local = readCodexLocal();
+  // Only scan session files when live readings are unavailable.
   const auth = loadCodexAuth();
   if (!auth) {
-    if (local) return local;
-    return { error: "Codex 未登录（需要本机 .codex\\auth.json）" };
+    return readCodexLocal() || { error: "Codex 未登录" };
   }
-  let access = await refreshCodex(auth);
+  const access = auth.access;
   const account = auth.tokens.account_id
     || jwtClaim(access, ["https://api.openai.com/auth", "chatgpt_account_id"]);
-  let res = await fetchCodexUsage(access, account);
-  if ((res.status === 401 || res.status === 403) && (auth.tokens.refresh_token || auth.data.refresh_token)) {
-    auth.data.last_refresh = "2000-01-01T00:00:00Z";
-    access = await refreshCodex(auth);
-    res = await fetchCodexUsage(access, account);
-  }
-  const live = usageFromWindow(pickCodexWindow(res.json));
-  if (live) return live;
+  // When the owner's session expires, fall back to timestamped local samples.
+  const exp = jwtExp(access);
+  const res = exp && exp * 1000 <= Date.now() ? { status: 401 } : await fetchCodexUsage(access, account);
+  const live = res.status === 200 ? codexUsage(res.json?.rate_limit || res.json?.rateLimit || res.json) : null;
+  if (live) return { ...live, source: "online" };
+  const local = readCodexLocal();
   if (local) return local;
   if (res.status === 401 || res.status === 403) {
     return { error: "Codex 登录已过期，请在 Codex 里重新登录" };
@@ -735,13 +570,16 @@ async function readCodex() {
   return { error: "Codex 用量接口 " + res.status };
 }
 
-async function pollUsage() {
-  const [Claude, Cursor, Codex] = await Promise.all([
-    readClaude().catch(() => ({ error: "Claude 用量没读到" })),
-    readCursor().catch(() => ({ error: "Cursor 用量没读到" })),
-    readCodex().catch(() => ({ error: "Codex 用量没读到" }))
-  ]);
-  return { Claude, Cursor, Codex };
+function pollUsage(emit, running, readers = { Claude: readClaude, Codex: readCodex, Cursor: readCursor }) {
+  return Promise.all(Object.entries(readers).map(async ([name, read]) => {
+    if (running.has(name)) return;
+    running.add(name);
+    let row;
+    try { row = await read(); }
+    catch { row = { error: "Unavailable" }; }
+    finally { running.delete(name); }
+    emit(name, row || { error: "Unavailable" });
+  }));
 }
 
-module.exports = { pollUsage };
+module.exports = { pollUsage, browserRequest, parseCodexSamples, codexUsage };

@@ -1,8 +1,8 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("kb3c", {
-  onHidAdded: (fn) => {
-    ipcRenderer.on("hid-added", () => fn());
+  onUsageBusy: (fn) => {
+    ipcRenderer.on("usage-busy", (_event, busy) => fn(busy));
   },
   onUsage: (fn) => {
     ipcRenderer.on("usage", (_event, usage) => fn(usage));
@@ -13,7 +13,5 @@ contextBridge.exposeInMainWorld("kb3c", {
   refreshUsage: () => ipcRenderer.invoke("usage-refresh"),
   openExternal: (url) => ipcRenderer.invoke("open-external", url),
   openAtLogin: (enabled) => ipcRenderer.invoke("open-at-login", enabled),
-  version: () => ipcRenderer.invoke("app-version"),
-  versionCheck: () => ipcRenderer.invoke("version-check"),
-  versionApply: () => ipcRenderer.invoke("version-apply")
+  version: () => ipcRenderer.invoke("app-version")
 });
