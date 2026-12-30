@@ -724,7 +724,14 @@ static int att_write_callback(hci_con_handle_t connection_handle, uint16_t att_h
 
     case ATT_CHARACTERISTIC_ae01_01_VALUE_HANDLE:
         /* 事件灯效。只记下数据，闪存和灯珠在键盘自己的轮询里处理。 */
-        if (buffer && buffer_size >= 10 && buffer[0] == 0xBD) {
+        if (buffer && buffer_size == 10 && buffer[0] == 0xB5) {
+            extern int aikbd_usage_short(const u8 *, u16, u8 *);
+            u8 ack[10];
+            if (aikbd_usage_short(buffer, buffer_size, ack)) {
+                app_send_user_data(ATT_CHARACTERISTIC_ae02_01_VALUE_HANDLE,
+                                   ack, sizeof(ack), ATT_OP_AUTO_READ_CCC);
+            }
+        } else if (buffer && buffer_size >= 10 && buffer[0] == 0xBD) {
             extern int aikbd_on_light(const u8 *buf, u16 len);
             aikbd_on_light(buffer, buffer_size);
         } else if (buffer && buffer_size >= 7 && buffer[0] == 0xBE) {

@@ -5,6 +5,7 @@
 #include "audio_enc.h"
 #include "app_main.h"
 #include "app_config.h"
+#include "aikbd.h"
 #include "user_cfg_id.h"
 #include "audio_splicing.h"
 #include "media/audio_echo_reverb.h"
@@ -97,50 +98,47 @@ static int usb_audio_mic_tx_handler(int event, void *data, int len)
         return 0;
     }
 
-    extern int aikbd_voice_on(void);
     if (!aikbd_voice_on()) {
+        /* 静音不积压采样，重新打开后只接收本次会话的数据。 */
+        if (usb_mic_hdl->mic_data_ok || usb_mic_hdl->output_cbuf.data_len) {
+            cbuf_clear(&usb_mic_hdl->output_cbuf);
+            usb_mic_hdl->mic_data_ok = 0;
+        }
         memset(data, 0, len);
         return len;
     }
 
-    int i = 0;
-    int r_len = 0;
-    u8 ch = 0;
-    u8 double_read = 0;
-
-    /* int rlen = 0; */
-
-    if (usb_mic_hdl->mic_data_ok == 0) {
-        if (usb_mic_hdl->output_cbuf.data_len > (PCM_ENC2USB_OUTBUF_LEN / 4)) {
+    if (!usb_mic_hdl->mic_data_ok) {
+        if (usb_mic_hdl->output_cbuf.data_len > PCM_ENC2USB_OUTBUF_LEN / 4) {
             usb_mic_hdl->mic_data_ok = 1;
         }
-        //y_printf("mic_tx NULL\n");
         memset(data, 0, len);
         return len;
     }
 
-    /* usb_audio_mic_sync(size); */
-    if (usb_mic_hdl->rec_tx_channels == 2) {
-        len = cbuf_read(&usb_mic_hdl->output_cbuf, data, len / 2);
-        s16 *tx_pcm = (s16 *)data;
-        int cnt = len / 2;
-        for (cnt = len / 2; cnt >= 2;) {
-            tx_pcm[cnt - 1] = tx_pcm[cnt / 2 - 1];
-            tx_pcm[cnt - 2] = tx_pcm[cnt / 2 - 1];
-            cnt -= 2;
+    /* cbuf_read 返回字节数。先按单声道取极值，再从末端向前复制左右声道。 */
+    int stereo = usb_mic_hdl->rec_tx_channels == 2;
+    int bytes = cbuf_read(&usb_mic_hdl->output_cbuf, data, stereo ? len / 2 : len);
+    s16 *pcm = (s16 *)data;
+
+    aikbd_voice_pcm(pcm, bytes);
+    if (stereo) {
+        int i;
+        for (i = bytes / 2 - 1; i >= 0; --i) {
+            s16 sample = pcm[i];
+            pcm[2 * i] = sample;
+            pcm[2 * i + 1] = sample;
         }
-        len *= 2;
-    } else {
-        len = cbuf_read(&usb_mic_hdl->output_cbuf, data, len);
+        return bytes * 2;
     }
-    return len;
+    return bytes;
 }
 
 
 int usb_audio_mic_write(void *data, u16 len)
 {
     int wlen = len;
-    if (usb_mic_hdl) {
+    if (usb_mic_hdl && aikbd_voice_on()) {
         wlen = cbuf_write(&usb_mic_hdl->output_cbuf, data, len);
 #if 1
         static u32 usb_mic_data_max = 0;
@@ -161,11 +159,9 @@ static void adc_output_to_cbuf(void *priv, s16 *data, int len)
     if (usb_mic_hdl == NULL) {
         return ;
     }
-    if (usb_mic_hdl->status == USB_MIC_STOP) {
-        return ;
+    if (usb_mic_hdl->status == USB_MIC_STOP || !aikbd_voice_on()) {
+        return;
     }
-
-
 
     switch (usb_mic_hdl->source) {
     case ENCODE_SOURCE_MIC:

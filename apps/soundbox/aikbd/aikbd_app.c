@@ -35,6 +35,7 @@ extern void aikbd_hid_tap(u8 mod, u8 code);
 extern int aikbd_hid_set(u8 mod, u8 code, u8 down);
 extern int aikbd_hid_mod_armed(void);
 extern int aikbd_using_usb(void);
+extern int aikbd_usb_hid_ready(void);
 extern u8 ad_get_key_value(void);
 
 #define AI_REP_MAKE    2    /* K1 点按保持 20ms，随后松开 */
@@ -43,7 +44,6 @@ extern void aikbd_lcd_off(void);
 extern void aikbd_lcd_on(void);
 extern void sys_enter_soft_poweroff(void *priv);
 extern void aikbd_lcd_status(u8 layer, u8 ch, u8 linked, u8 pct, u16 year, u8 mon, u8 day, u8 voice);
-extern void aikbd_lcd_wave_tick(void);
 extern void aikbd_lcd_link(u8 ch, u8 linked);
 extern void bt_wait_phone_connect_control(u8 enable);
 extern void aikbd_bt_sniff_set(u8 on);
@@ -71,7 +71,57 @@ static struct ai_bind s_k3[AI_LAYER_N];
 static struct ai_bind s_ccw[AI_LAYER_N];
 static struct ai_bind s_cw[AI_LAYER_N];
 static struct ai_store s_nv;
-static u8 s_voice;
+/* 蓝牙编码任务和 USB 请求都只交出极值。锁内不扫描 PCM、不访问屏幕。 */
+static volatile u8 s_voice;
+static volatile u8 s_voice_epoch;
+static volatile s16 s_pcm_lo = 32767;
+static volatile s16 s_pcm_hi = -32768;
+
+static void voice_gate(u8 on)
+{
+    local_irq_disable();
+    s_voice = !!on;
+    ++s_voice_epoch;
+    s_pcm_lo = 32767;
+    s_pcm_hi = -32768;
+    local_irq_enable();
+}
+
+void aikbd_voice_pcm(const s16 *pcm, int bytes)
+{
+    u8 epoch = s_voice_epoch;
+    s16 lo, hi;
+    int i;
+
+    if (!s_voice || !pcm || bytes < 2) {
+        return;
+    }
+    lo = hi = pcm[0];
+    for (i = 1; i < bytes / 2; ++i) {
+        s16 sample = pcm[i];
+        if (sample < lo) lo = sample;
+        if (sample > hi) hi = sample;
+    }
+    local_irq_disable();
+    if (s_voice && epoch == s_voice_epoch) {
+        if (lo < s_pcm_lo) s_pcm_lo = lo;
+        if (hi > s_pcm_hi) s_pcm_hi = hi;
+    }
+    local_irq_enable();
+}
+
+/* 每 10 ms 取一次峰峰值。-1 没有音频帧，0 有帧但安静，直流分量自动抵消。 */
+static int voice_take_range(void)
+{
+    int range;
+
+    local_irq_disable();
+    range = (int)s_pcm_hi - s_pcm_lo;
+    s_pcm_lo = 32767;
+    s_pcm_hi = -32768;
+    local_irq_enable();
+    return range < 0 ? -1 : range;
+}
 static u8 s_arm;
 static u8 s_rf_miss;   /* 松开消抖：连续几次出窗才算抬起 */
 static u8 s_rf_down;
@@ -162,6 +212,9 @@ static struct ai_quota {
 #define AI_KEY_N         5
 static const u8 s_from_host[3] = { 0, 2, 1 };
 static u8 s_quota_dirty;
+static u8 s_quota_age[3] = { 255, 255, 255 };
+static u8 s_quota_repaint;
+
 static u8 s_key_dirty;
 static u8 s_key_rd;
 
@@ -212,7 +265,6 @@ static u8 s_ui_link = 0xff;
 static u8 s_ui_bat = 0xff;
 static u8 s_ui_phone = 0xff;
 static u8 s_ui_bat_tick;
-static u8 s_wave_div;
 
 static void push_bat(void *priv)
 {
@@ -249,6 +301,12 @@ static void phone_poll(void)
     s_phone_n = 0;
 }
 
+static u8 display_link(void)
+{
+    if (aikbd_usb_hid_ready()) return AI_LCD_USB;
+    return s_phone ? AI_LCD_BT : AI_LCD_IDLE;
+}
+
 static void show(void)
 {
     struct ai_quota *q = &s_quota[s_nv.layer];
@@ -256,7 +314,8 @@ static void show(void)
     if (!s_panel) {
         return;
     }
-    s_ui_link = s_phone;
+    s_ui_link = display_link();
+    aikbd_lcd_fresh(s_nv.layer < 3 && s_quota_age[s_nv.layer] < 150);
     aikbd_lcd_status(s_nv.layer, s_nv.ch, s_ui_link, q->pct, q->year, q->mon, q->day, s_voice);
 }
 
@@ -272,7 +331,7 @@ static void lights_after_panel(u8 layer)
     aikbd_led_select(layer);
 }
 
-/* 整屏会先把顶栏涂黑再画三个图标。通道只换蓝牙图标。 */
+/* 切通道只更新连接标志，保留层名、电池及主体。 */
 static void show_ch(void)
 {
     if (s_panel && !s_asleep) {
@@ -392,6 +451,10 @@ int aikbd_on_usage(const u8 *buf, u16 len)
         if (mo >= 1 && mo <= 12 && day >= 1 && day <= 31) {
             year = (u16)(2000 + buf[at]);
         }
+        if (s_quota_age[layer] >= 150 && layer == s_nv.layer) {
+            s_quota_repaint = 1;
+        }
+        s_quota_age[layer] = 0;
         if (s_quota[layer].pct == pct && s_quota[layer].year == year &&
             s_quota[layer].mon == mo && s_quota[layer].day == day) {
             continue;
@@ -400,6 +463,9 @@ int aikbd_on_usage(const u8 *buf, u16 len)
         s_quota[layer].year = year;
         s_quota[layer].mon = mo;
         s_quota[layer].day = day;
+        if (layer == s_nv.layer) {
+            s_quota_repaint = 1;
+        }
         changed = 1;
     }
     if (changed) {
@@ -420,6 +486,61 @@ static void apply_key_layer(u8 layer, const u8 *mod, const u8 *code)
     s_ccw[layer].code = code[3];
     s_cw[layer].mod = mod[4];
     s_cw[layer].code = code[4];
+}
+
+/* ACK = B6, version, sequence, host slot, stored percent, YY, MM, DD,
+ * state (1 accepted, 2 asleep, 3 another layer/voice), XOR. Not a frame receipt. */
+int aikbd_usage_receipt(u8 seq, u8 slot, u8 *ack)
+{
+    u8 i, layer;
+    const struct ai_quota *q;
+    if (!ack || !seq || slot >= 3) {
+        return 0;
+    }
+    layer = s_from_host[slot];
+    q = &s_quota[layer];
+    ack[0] = 0xB6;
+    ack[1] = 2;
+    ack[2] = seq;
+    ack[3] = slot;
+    ack[4] = q->pct;
+    ack[5] = q->year ? (u8)(q->year - 2000) : 0;
+    ack[6] = q->mon;
+    ack[7] = q->day;
+    ack[8] = s_asleep ? 2 : ((!s_panel || s_voice || layer != s_nv.layer) ? 3 : 1);
+    ack[9] = 0;
+    for (i = 0; i < 9; i++) {
+        ack[9] ^= ack[i];
+    }
+    return 1;
+}
+
+/* BLE v2 carries only one provider. Reuse v1 validation and layer mapping. */
+int aikbd_usage_short(const u8 *buf, u16 len, u8 *ack)
+{
+    u8 p[AI_USAGE_BODY + 1] = { 0 };
+    u8 i, slot, sum = 0;
+    if (!buf || !ack || len != 10 || buf[0] != AI_USAGE_MAGIC || buf[1] != 2 ||
+        !buf[2] || buf[3] >= 3 || buf[4] > 100 || buf[8] != 0) {
+        return 0;
+    }
+    for (i = 0; i < 10; i++) {
+        sum ^= buf[i];
+    }
+    if (sum || ((buf[5] || buf[6] || buf[7]) &&
+        (!buf[6] || buf[6] > 12 || !buf[7] || buf[7] > 31))) {
+        return 0;
+    }
+    slot = buf[3];
+    p[0] = AI_USAGE_MAGIC;
+    p[1] = 1;
+    memset(p + 3, 0xff, AI_USAGE_HOST_N);
+    p[3 + slot] = buf[4];
+    memcpy(p + 3 + AI_USAGE_HOST_N + slot * 3, buf + 5, 3);
+    for (i = 0; i < AI_USAGE_BODY; i++) {
+        p[AI_USAGE_BODY] ^= p[i];
+    }
+    return aikbd_on_usage(p, sizeof(p)) && aikbd_usage_receipt(buf[2], slot, ack);
 }
 
 static void save_keys(void)
@@ -1018,7 +1139,7 @@ static void bt_go(void *priv)
     }
     s_restarting = 1;
     if (s_voice) {
-        s_voice = 0;
+        voice_gate(0);
         user_send_cmd_prepare(USER_CTRL_DISCONN_SCO, 0, NULL);
         show();
     }
@@ -1277,7 +1398,7 @@ int aikbd_voice_on(void)
 static void voice_set(u8 on)
 {
     /* 只打开采样。SCO 由 Win11 在程序打开麦克风时建立，键盘先拉起会被拆掉并卡住录音机。 */
-    s_voice = on ? 1 : 0;
+    voice_gate(on);
     show();
 }
 
@@ -1571,6 +1692,9 @@ int aikbd_on_power(const u8 *buf, u16 len)
     if (off > 999) {
         off = 999;
     }
+    if (sleep == s_sleep_min && off == s_off_min) {
+        return 1;
+    }
     s_sleep_min = sleep;
     s_off_min = off;
     s_idle_sec = 0;
@@ -1596,7 +1720,7 @@ static void apply_factory(void)
     s_key_dirty = 0;
     s_power_dirty = 0;
     if (s_voice) {
-        s_voice = 0;
+        voice_gate(0);
         if (!aikbd_using_usb()) {
             user_send_cmd_prepare(USER_CTRL_DISCONN_SCO, 0, NULL);
         }
@@ -1887,11 +2011,14 @@ static void poll(void *priv)
         s_factory = 0;
         apply_factory();
     }
-    if (s_quota_dirty) {
-        s_quota_dirty = 0;
-        if (!s_asleep) {
+    if (s_quota_repaint) {
+        s_quota_repaint = 0;
+        if (!s_asleep && !s_voice) {
             show();
         }
+    }
+    if (s_quota_dirty) {
+        s_quota_dirty = 0;
         save_quota();
     }
     if (s_key_dirty) {
@@ -1951,7 +2078,7 @@ static void poll(void *priv)
         }
     }
     phone_poll();
-    linked = s_phone;
+    linked = (s_panel && !s_asleep) ? display_link() : s_ui_link;
     if (linked != s_ui_link) {
         s_ui_link = linked;
         if (s_panel && !s_asleep) {
@@ -2013,18 +2140,21 @@ static void poll(void *priv)
     s_idle_div = (u8)(s_idle_div + (s_poll_ms / 10));
     if (s_idle_div >= 100) {
         s_idle_div = 0;
+        {
+            u8 slot;
+            for (slot = 0; slot < 3; slot++) {
+                if (s_quota_age[slot] < 150 && ++s_quota_age[slot] == 150 && slot == s_nv.layer) {
+                    s_quota_repaint = 1;
+                }
+            }
+        }
         idle_second();
     }
     if (s_going_off) {
         return;
     }
     if (s_panel && s_voice && !s_asleep) {
-        if (++s_wave_div >= 8) {
-            s_wave_div = 0;
-            aikbd_lcd_wave_tick();
-        }
-    } else {
-        s_wave_div = 0;
+        aikbd_lcd_wave_tick(voice_take_range());  /* 10 ms 取样，小屏最多 25 帧/秒 */
     }
 
 }

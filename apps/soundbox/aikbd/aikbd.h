@@ -4,6 +4,12 @@
 #include "typedef.h"
 
 void aikbd_init(void);
+enum { AI_LCD_IDLE, AI_LCD_BT, AI_LCD_USB };
+void aikbd_lcd_fresh(u8 fresh);
+int aikbd_voice_on(void);
+/* 只读上行单声道 PCM。长度单位是字节，不保留样本。 */
+void aikbd_voice_pcm(const s16 *pcm, int bytes);
+void aikbd_lcd_wave_tick(int range);
 /* 协议栈已起来、经典回连还没开始时调用。先等一会再低功率回连。 */
 void aikbd_radio_up(void);
 /* 已处理返回 1。POWER 长按关机后休眠，下次按键合背光开机 */
@@ -11,6 +17,9 @@ int aikbd_on_key(int key_event);
 void aikbd_bt_linked(u8 *addr);
 /* 主机 0xB5 短包。只收前三层，层序从 Claude/Cursor/Codex 对到本机 Claude/Codex/Cursor */
 int aikbd_on_usage(const u8 *buf, u16 len);
+/* 蓝牙短包和 USB 读回共用 10 字节回执。 */
+int aikbd_usage_short(const u8 *buf, u16 len, u8 *ack);
+int aikbd_usage_receipt(u8 seq, u8 slot, u8 *ack);
 /* 主机 0xBC。一层五个键：K1、K2、K3、拨轮下、拨轮上。版本 0 只选定要读的层 */
 int aikbd_on_keys(const u8 *buf, u16 len);
 /* 把上次选定的那一层填成 0xBC 包，给 USB 读取。若刚选定了宏，则填 0xC1 */

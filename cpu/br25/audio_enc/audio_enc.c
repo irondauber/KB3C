@@ -8,6 +8,7 @@
 #include "clock_cfg.h"
 #include "classic/hci_lmp.h"
 #include "app_config.h"
+#include "aikbd.h"
 #include "audio_common/audio_iis.h"
 #include "Resample_api.h"
 
@@ -37,7 +38,7 @@ struct esco_enc_hdl {
     struct adc_mic_ch mic_ch;
     //OS_SEM pcm_frame_sem;
     s16 output_frame[30];               //align 4Bytes
-    int pcm_frame[60];                 //align 4Bytes
+    s16 pcm_frame[120] __attribute__((aligned(4)));  /* 240 bytes, mono PCM */
     s16 adc_buf[ESCO_ADC_BUFS_SIZE];    //align 4Bytes
     RS_STUCT_API *mic_sw_src_api ;
     u8 *mic_sw_src_buf;
@@ -45,8 +46,6 @@ struct esco_enc_hdl {
 
 static void adc_mic_output_handler(void *priv, s16 *data, int len)
 {
-    extern int aikbd_voice_on(void);
-
     if (data && len > 0 && !aikbd_voice_on()) {
         memset(data, 0, len);
     }
@@ -278,7 +277,8 @@ static int esco_enc_pcm_get(struct audio_encoder *encoder, s16 **frame, u16 fram
 #endif // TCFG_IIS_INPUT_EN
 
         if (rlen == frame_len) {
-            /*esco编码读取数据正常*/
+            /* 回声消除后的单声道 PCM，尚未经过 mSBC/CVSD 编码。 */
+            aikbd_voice_pcm(enc->pcm_frame, rlen);
             /* #if (RECORDER_MIX_EN) */
             /* recorder_mix_sco_data_write(enc->pcm_frame, frame_len); */
             /* #endif[>RECORDER_MIX_EN<] */
@@ -319,8 +319,6 @@ static int esco_enc_probe_handler(struct audio_encoder *encoder)
 
 static int esco_enc_output_handler(struct audio_encoder *encoder, u8 *frame, int len)
 {
-    extern int aikbd_voice_on(void);
-
     /* PCM 全 0 再经 CVSD 编码，电脑解出来仍有杂音。语音关闭时改发静音码。 */
     if (frame && len > 0 && !aikbd_voice_on() &&
         encoder && encoder->fmt.coding_type == AUDIO_CODING_CVSD) {

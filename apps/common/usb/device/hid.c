@@ -274,6 +274,9 @@ static void ai_vendor_reset(struct usb_device_t *usb_device, u32 itf)
     (void)itf;
 }
 
+static u8 ai_usage_ack[10];
+static u8 ai_usage_pending;
+
 static u32 ai_vendor_recv(struct usb_device_t *usb_device, struct usb_ctrlrequest *setup)
 {
     const usb_dev usb_id = usb_device2id(usb_device);
@@ -292,8 +295,18 @@ static u32 ai_vendor_recv(struct usb_device_t *usb_device, struct usb_ctrlreques
         p = buf + 1;
         len = (u16)(n - 1);
     }
+    ai_usage_pending = 0;
     if (p && len >= 1 && p[0] == 0xB5) {
-        aikbd_on_usage(p, len);
+        /* Legacy clients leave byte 2 zero and expect key readback. */
+        if (aikbd_on_usage(p, len) && p[2]) {
+            u8 slot;
+            for (slot = 0; slot < 3; slot++) {
+                if (p[3 + slot] <= 100) {
+                    ai_usage_pending = aikbd_usage_receipt(p[2], slot, ai_usage_ack);
+                    break;
+                }
+            }
+        }
     } else if (p && len >= 1 && p[0] == 0xBC) {
         aikbd_on_keys(p, len);
     } else if (p && len >= 1 && p[0] == 0xC1) {
@@ -363,7 +376,12 @@ static u32 ai_vendor_setup(struct usb_device_t *usb_device, struct usb_ctrlreque
 
             memset(tx, 0, sizeof(tx));
             tx[0] = 0x01;
-            aikbd_keys_export(tx + 1, AI_VENDOR_REPORT_LEN);
+            if (ai_usage_pending) {
+                memcpy(tx + 1, ai_usage_ack, sizeof(ai_usage_ack));
+                ai_usage_pending = 0;
+            } else {
+                aikbd_keys_export(tx + 1, AI_VENDOR_REPORT_LEN);
+            }
             tx_len = req->wLength;
             if (tx_len > sizeof(tx)) {
                 tx_len = sizeof(tx);
